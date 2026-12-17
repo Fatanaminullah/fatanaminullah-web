@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { person } from "@/content/site";
 import { ArrowDown, ArrowUpRight } from "./icons";
+import { Chars } from "./split";
 import portrait from "../../public/profile.png";
 import styles from "./hero.module.css";
 
@@ -11,12 +12,12 @@ export default function Hero() {
     <section id="top" className={styles.hero} data-hero>
       <div className={`wrap ${styles.grid}`}>
         <div className={styles.copy}>
-          <h1 className={styles.name} data-hero-name>
-            <span className={styles.line}>
-              <span>{first}</span>
+          <h1 className={styles.name} aria-label={person.name} data-hero-name>
+            <span className={styles.line} aria-hidden="true">
+              <Chars text={first} />
             </span>
-            <span className={styles.line}>
-              <span>{last}</span>
+            <span className={styles.line} aria-hidden="true">
+              <Chars text={last} offset={first.length} />
             </span>
           </h1>
 
@@ -28,10 +29,10 @@ export default function Hero() {
             <p className={styles.now}>{person.now}</p>
 
             <div className={styles.actions}>
-              <a className={styles.primary} href={`mailto:${person.email}`}>
+              <a className={styles.primary} href={`mailto:${person.email}`} data-magnetic>
                 Email me <ArrowUpRight className={styles.icon} />
               </a>
-              <a className={styles.secondary} href={person.cv} download>
+              <a className={styles.secondary} href={person.cv} download data-magnetic>
                 Download CV <ArrowDown className={styles.icon} />
               </a>
             </div>
@@ -44,13 +45,15 @@ export default function Hero() {
         </div>
 
         <div className={styles.portrait} data-hero-portrait>
+          <div className={styles.arch} data-hero-arch aria-hidden="true" />
           <Image
             src={portrait}
             alt="Portrait of Fatan Aminullah"
-            loading="eager"
+            preload
             placeholder="empty"
-            sizes="(max-width: 900px) 72vw, 34vw"
+            sizes="(max-width: 900px) 200px, 30vw"
             className={styles.img}
+            data-hero-img
           />
         </div>
       </div>

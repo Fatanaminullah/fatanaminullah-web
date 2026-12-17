@@ -1,13 +1,14 @@
 import { before, now, skills } from "@/content/site";
 import styles from "./experience.module.css";
+import { Words } from "./split";
 
 export default function Experience() {
   return (
     <section id="experience" className={styles.section} aria-labelledby="exp-title">
       <div className="wrap">
         <div className={styles.top}>
-          <h2 id="exp-title" className={styles.title}>
-            Where I work
+          <h2 id="exp-title" className={styles.title} aria-label="Where I work" data-split>
+            <Words text="Where I work" />
           </h2>
           <p className={styles.lede}>
             Remote by default, working from Jakarta in English and Indonesian.

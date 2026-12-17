@@ -1,18 +1,57 @@
+:root,
+[data-theme="cobalt"] {
+  --paper: #eef0f6;
+  --paper-2: #e2e5ef;
+  --ink: #0b1026;
+  --ink-2: #4a5170;
+  --line: rgb(11 16 38 / 0.14);
+  --accent: #2433d6;
+
+  --night: #1b2bd4;
+  --night-2: #2333dc;
+  --moon: #f3f4ff;
+  --moon-2: #c3c9ff;
+  --night-line: rgb(243 244 255 / 0.22);
+  --accent-night: #ffd84a;
+  --status: #1f7a4a;
+}
+
+/* Alternatives for review: open the page with ?theme=oxblood or ?theme=forest. */
+[data-theme="oxblood"] {
+  --paper: #f1ebe3;
+  --paper-2: #e7dfd4;
+  --ink: #1e0f0c;
+  --ink-2: #66504a;
+  --line: rgb(30 15 12 / 0.14);
+  --accent: #b23a1e;
+
+  --night: #4a1018;
+  --night-2: #57141d;
+  --moon: #f7ede6;
+  --moon-2: #dcbfb6;
+  --night-line: rgb(247 237 230 / 0.18);
+  --accent-night: #ff8a5c;
+  --status: #2f7d4f;
+}
+
+[data-theme="forest"] {
+  --paper: #e8ece4;
+  --paper-2: #dde3d8;
+  --ink: #0c1a12;
+  --ink-2: #4b5a50;
+  --line: rgb(12 26 18 / 0.14);
+  --accent: #2e6a2a;
+
+  --night: #0f2c20;
+  --night-2: #143627;
+  --moon: #edf3e9;
+  --moon-2: #a9c2b2;
+  --night-line: rgb(237 243 233 / 0.16);
+  --accent-night: #cfff5e;
+  --status: #2e6a2a;
+}
+
 :root {
-  --paper: #f2f1ed;
-  --paper-2: #e8e6e0;
-  --ink: #121211;
-  --ink-2: #57554f;
-  --line: rgb(18 18 17 / 0.14);
-  --accent: #c2311a;
-
-  --night: #121211;
-  --night-2: #1c1c1a;
-  --moon: #edece8;
-  --moon-2: #a5a39c;
-  --night-line: rgb(237 236 232 / 0.16);
-  --accent-night: #ff7158;
-
   --font: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --gutter: clamp(20px, 4vw, 56px);
@@ -40,9 +79,18 @@ html {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html:not(.lenis) {
     scroll-behavior: smooth;
   }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
 body {
@@ -131,4 +179,22 @@ button {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Split-text primitives (see components/split.tsx). */
+.char {
+  display: inline-block;
+  will-change: transform;
+}
+
+.word {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.word > span {
+  display: inline-block;
 }

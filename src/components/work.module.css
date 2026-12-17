@@ -7,7 +7,6 @@
   background: var(--night);
   color: var(--moon);
   padding-block: clamp(88px, 14vh, 160px);
-  will-change: clip-path;
 }
 
 .stage ::selection {
@@ -44,7 +43,6 @@
 }
 
 .index {
-  margin-top: 44px;
   border-top: 1px solid var(--night-line);
 }
 
@@ -65,8 +63,20 @@
   color: var(--moon);
 }
 
-.index a[data-active="true"] {
-  box-shadow: inset 3px 0 0 -1px var(--accent-night);
+.indexWrap {
+  position: relative;
+  margin-top: 44px;
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 0;
+  background: var(--accent-night);
+  border-radius: 2px;
+  pointer-events: none;
 }
 
 .indexName {

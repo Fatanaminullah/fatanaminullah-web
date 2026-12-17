@@ -31,14 +31,21 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f2f1ed",
+  themeColor: "#eef0f6",
 };
+
+// Review aid while Fatan picks a palette: ?theme=cobalt|oxblood|forest,
+// remembered in localStorage. Remove once a theme is chosen.
+const themeScript = `(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=q||localStorage.getItem("theme");if(t&&/^(cobalt|oxblood|forest)$/.test(t)){document.documentElement.dataset.theme=t;localStorage.setItem("theme",t)}}catch(e){}})()`;
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={grotesk.variable}>
+    <html lang="en" className={grotesk.variable} data-theme="cobalt" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

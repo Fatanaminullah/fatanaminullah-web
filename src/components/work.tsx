@@ -1,6 +1,7 @@
 import { projects } from "@/content/site";
 import { ArrowUpRight } from "./icons";
 import styles from "./work.module.css";
+import { Words } from "./split";
 
 export default function Work() {
   return (
@@ -9,12 +10,14 @@ export default function Work() {
         <div className={`wrap ${styles.grid}`}>
           <aside className={styles.aside}>
             <div className={styles.sticky}>
-              <h2 id="work-title" className={styles.title}>
-                Selected work
+              <h2 id="work-title" className={styles.title} aria-label="Selected work" data-split>
+                <Words text="Selected work" />
               </h2>
               <p className={styles.lede}>
                 Products I built or led, live or in client production. Public links where the product is public.
               </p>
+              <div className={styles.indexWrap}>
+              <span className={styles.bar} data-index-bar aria-hidden="true" />
               <ol className={styles.index} aria-label="Projects">
                 {projects.map((p) => (
                   <li key={p.slug}>
@@ -25,6 +28,7 @@ export default function Work() {
                   </li>
                 ))}
               </ol>
+              </div>
             </div>
           </aside>
 
@@ -33,7 +37,7 @@ export default function Work() {
               <article key={p.slug} id={p.slug} className={styles.project} data-project={p.slug}>
                 <div className={styles.rule} data-rule aria-hidden="true" />
                 <header className={styles.head}>
-                  <h3 className={styles.name}>{p.name}</h3>
+                  <h3 className={styles.name} data-project-name>{p.name}</h3>
                   <p className={styles.meta}>
                     <span>{p.context}</span>
                     <span aria-hidden="true">/</span>

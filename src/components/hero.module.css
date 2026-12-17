@@ -7,13 +7,14 @@
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas: "copy portrait";
   align-items: end;
-  min-height: 100svh;
   min-height: max(100svh, 760px);
   padding-top: clamp(32px, 6vh, 72px);
 }
 
 .copy {
+  grid-area: copy;
   position: relative;
   z-index: 2;
   padding-bottom: clamp(40px, 9vh, 96px);
@@ -30,15 +31,14 @@
 .line {
   display: block;
   overflow: clip;
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
-}
-
-.line > span {
-  display: block;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  white-space: nowrap;
 }
 
 .intro {
+  display: flex;
+  flex-direction: column;
   margin-top: clamp(28px, 5vh, 56px);
   max-width: 34rem;
 }
@@ -52,7 +52,6 @@
 
 .summary {
   margin-top: 14px;
-  color: var(--ink);
 }
 
 .now {
@@ -85,12 +84,12 @@
 }
 
 .primary {
-  background: var(--ink);
+  background: var(--accent);
   color: var(--paper);
 }
 
 .primary:hover {
-  background: var(--accent);
+  background: var(--ink);
 }
 
 .secondary {
@@ -129,86 +128,129 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #2f7d4f;
+  background: var(--status);
 }
 
 .portrait {
+  grid-area: portrait;
   position: relative;
+  z-index: 3;
   align-self: end;
   justify-self: end;
   height: min(calc(100svh - var(--header-h) - 24px), 980px);
   aspect-ratio: 937 / 1890;
-  isolation: isolate;
   margin-right: clamp(0px, 3vw, 48px);
 }
 
-.portrait::before {
-  content: "";
+.arch {
   position: absolute;
   inset: 22% -18% 0;
-  background: var(--paper-2);
+  background: var(--night);
   border-radius: 999px 999px 0 0;
-  z-index: -1;
+  transform-origin: 50% 100%;
 }
 
 .img {
+  position: relative;
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: bottom;
 }
 
-/* Load sequence. CSS only, transform only, so the text is painted
-   (and counted for LCP) on the first frame. */
+/* Load sequence: CSS only, transform and clip-path only, so text and
+   image paint on the first frame and LCP is not held back. */
 @media (prefers-reduced-motion: no-preference) {
-  .line > span {
-    animation: rise 0.9s var(--ease-out) both;
+  .line :global(.char) {
+    animation: rise 1s var(--ease-out) backwards;
+    animation-delay: calc(var(--i) * 32ms + 60ms);
   }
 
-  .line:nth-child(2) > span {
-    animation-delay: 0.08s;
+  .arch {
+    animation: grow 1.2s var(--ease-out) backwards;
   }
 
-  .portrait {
-    animation: unveil 1.1s var(--ease-out) 0.1s both;
+  .img {
+    animation: unveil 1.2s var(--ease-out) 0.15s backwards;
+  }
+}
+
+/* On phones the portrait is the LCP element: show it on the first frame. */
+@media (max-width: 900px) {
+  .img {
+    animation: none;
   }
 }
 
 @keyframes rise {
   from {
-    transform: translateY(104%);
+    transform: translateY(105%) rotate(6deg);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
   }
 }
 
 @keyframes unveil {
   from {
-    clip-path: inset(100% 0 0 0);
-    transform: translateY(6%);
-  }
-  to {
-    clip-path: inset(-20% -40% 0 -40%);
+    transform: translateY(14%);
   }
 }
 
+/* Phones: the face comes first, then name, role and the two actions,
+   all inside the first screen. The longer copy follows. */
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "portrait"
+      "copy";
     min-height: 0;
-    padding-top: 28px;
-  }
-
-  .name {
-    font-size: clamp(3.5rem, 17vw, 6.5rem);
-  }
-
-  .copy {
-    padding-bottom: 8px;
+    padding-top: 12px;
   }
 
   .portrait {
     justify-self: center;
-    height: auto;
-    width: min(72vw, 360px);
-    margin: 40px 0 0;
+    height: clamp(240px, 44svh, 420px);
+    margin: 0;
+  }
+
+  .arch {
+    inset: 20% -42% 0;
+  }
+
+  .copy {
+    padding-top: 20px;
+    padding-bottom: 8px;
+  }
+
+  .name {
+    font-size: clamp(3.25rem, 16vw, 6.5rem);
+  }
+
+  .intro {
+    margin-top: 16px;
+  }
+
+  .actions {
+    order: 1;
+    margin-top: 18px;
+  }
+
+  .status {
+    order: 2;
+    margin-top: 16px;
+  }
+
+  .summary {
+    order: 3;
+    margin-top: 28px;
+  }
+
+  .now {
+    order: 4;
   }
 }
