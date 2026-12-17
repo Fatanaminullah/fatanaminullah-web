@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { projects, type Project } from "@/content/site";
 import { ArrowUpRight } from "./icons";
-import { Words } from "./split";
+import { Chars, Words } from "./split";
 import styles from "./work.module.css";
 
 /** One chapter per project, each in its product's own colour.
@@ -36,8 +36,12 @@ export default function Work() {
                 <p className={styles.meta}>
                   {p.context}, {/^[A-Z][a-z]/.test(p.kind) ? p.kind.charAt(0).toLowerCase() + p.kind.slice(1) : p.kind}
                 </p>
-                <h3 id={`${p.slug}-name`} className={styles.name}>
-                  {p.name}
+                <h3 id={`${p.slug}-name`} className={styles.name} aria-label={p.name}>
+                  {p.name.split(" ").map((word, w) => (
+                    <span key={w} className={styles.nameLine} aria-hidden="true">
+                      <Chars text={word} />
+                    </span>
+                  ))}
                 </h3>
                 <p className={styles.summary}>{p.summary}</p>
                 <p className={styles.built}>{p.built}</p>
@@ -76,12 +80,22 @@ export default function Work() {
           </article>
         ))}
 
-        <nav className={styles.rail} aria-label="Projects" data-rail>
-          {projects.map((p, i) => (
-            <button key={p.slug} type="button" data-goto={i} aria-label={p.name}>
-              <span />
-            </button>
-          ))}
+        <nav className={`wrap ${styles.rail}`} aria-label="Projects" data-rail>
+          <div className={styles.track}>
+            <span className={styles.fill} data-rail-fill aria-hidden="true" />
+            {projects.map((p, i) => (
+              <button
+                key={p.slug}
+                type="button"
+                className={styles.tick}
+                style={{ left: `${(i / (projects.length - 1)) * 100}%` }}
+                data-goto={i}
+                aria-label={p.name}
+              >
+                <span />
+              </button>
+            ))}
+          </div>
         </nav>
       </div>
     </section>

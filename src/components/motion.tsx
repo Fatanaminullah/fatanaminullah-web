@@ -187,34 +187,48 @@ export default function Motion() {
               const n = chapters.length;
               const parts = chapters.map((ch) => ({
                 text: ch.querySelector<HTMLElement>("[data-chapter-text]"),
+                chars: Array.from(ch.querySelectorAll<HTMLElement>("h3 .char")),
                 card: ch.querySelector<HTMLElement>("[data-card]"),
                 tint: ch.querySelector<HTMLElement>("[data-tint]"),
               }));
               const rail = gsap.utils.toArray<HTMLButtonElement>("[data-goto]");
+              const fill = document.querySelector<HTMLElement>("[data-rail-fill]");
               wrap.dataset.reel = "true";
               wrap.dataset.tween = "true";
 
+              /* The screens sit on a large dial whose centre is far to the
+                 right: scrolling turns the dial, so the next screen swings
+                 up from below along the curve. The project name rolls
+                 letter by letter like a departure board. */
+              const STEP = 40; // degrees between screens on the dial
               const render = (p: number, withPaint = true) => {
-                const spacing = window.innerHeight * 0.74;
-                parts.forEach(({ text, card, tint }, i) => {
+                const radius = window.innerWidth * 0.7;
+                parts.forEach(({ text, chars, card, tint }, i) => {
                   const d = i - p;
                   const ad = Math.abs(d);
                   if (text) {
-                    const o = gsap.utils.clamp(0, 1, 1 - ad * 2.6);
-                    text.style.opacity = String(o);
-                    text.style.visibility = o < 0.02 ? "hidden" : "visible";
-                    text.style.transform = `translate3d(0, ${d * 90}px, 0)`;
+                    const o = gsap.utils.clamp(0, 1, 1 - ad * 2.4);
+                    text.style.visibility = ad > 0.75 ? "hidden" : "visible";
+                    text.querySelectorAll<HTMLElement>(":scope > :not(h3)").forEach((el) => {
+                      el.style.opacity = String(o);
+                    });
                   }
+                  chars.forEach((c, k) => {
+                    // Later letters lag a little, so the name rolls in letter
+                    // by letter; at rest (d = 0) every letter sits at 0.
+                    const y = gsap.utils.clamp(-115, 115, d * (1 + k * 0.09) * 230);
+                    c.style.transform = `translate3d(0, ${y}%, 0)`;
+                  });
                   if (card) {
-                    const s = 1 - Math.min(ad, 1) * 0.14;
-                    card.style.visibility = ad > 1.8 ? "hidden" : "visible";
-                    card.style.transform =
-                      `translate3d(0, ${d * spacing}px, 0) rotateX(10deg) rotateY(-18deg) rotateZ(-4deg) scale(${s})`;
+                    card.style.visibility = ad > 1.6 ? "hidden" : "visible";
+                    card.style.transformOrigin = `calc(50% + ${radius}px) 50%`;
+                    card.style.transform = `rotate(${-d * STEP}deg) scale(${1 - Math.min(ad, 1) * 0.3})`;
                   }
-                  if (tint) tint.style.opacity = String(Math.min(ad, 1) * 0.7);
+                  if (tint) tint.style.opacity = String(Math.min(ad, 1) * 0.72);
                 });
                 const active = Math.round(p);
                 rail.forEach((b, i) => b.setAttribute("aria-current", String(i === active)));
+                if (fill) fill.style.transform = `scaleX(${p / (n - 1)})`;
                 if (withPaint) paint(p);
               };
 
@@ -249,11 +263,14 @@ export default function Motion() {
                   b.removeEventListener("click", go);
                   b.removeAttribute("aria-current");
                 });
-                parts.forEach(({ text, card, tint }) => {
+                parts.forEach(({ text, chars, card, tint }) => {
                   text?.removeAttribute("style");
+                  text?.querySelectorAll<HTMLElement>(":scope > *").forEach((el) => el.style.removeProperty("opacity"));
+                  chars.forEach((c) => c.style.removeProperty("transform"));
                   card?.removeAttribute("style");
                   tint?.removeAttribute("style");
                 });
+                fill?.style.removeProperty("transform");
                 delete wrap.dataset.reel;
                 delete wrap.dataset.tween;
               };
