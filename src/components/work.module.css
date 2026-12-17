@@ -1,0 +1,370 @@
+.work {
+  position: relative;
+}
+
+/* With motion on, the page itself changes colour (see motion.tsx), so the
+   chapters drop their own backgrounds and read the page's colours. */
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(32px, 5vw, 96px);
+  align-items: end;
+  padding-block: clamp(88px, 14vh, 160px) clamp(48px, 8vh, 88px);
+}
+
+.title {
+  font-size: clamp(2.75rem, 6.4vw, 6rem);
+  line-height: 0.95;
+}
+
+.lede {
+  color: var(--page-soft);
+  max-width: 30rem;
+}
+
+/* Each chapter carries its own colour. When motion runs, the chapters go
+   transparent and the wrapper's colour eases between products instead. */
+.chapters {
+  position: relative;
+}
+
+.chapter {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.chapters[data-tween="true"] .chapter {
+  background: transparent;
+  color: inherit;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(32px, 5vw, 96px);
+  align-items: center;
+  min-height: 100svh;
+  padding-block: clamp(72px, 12vh, 128px);
+}
+
+.meta {
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* Letters are separate spans so they can roll; never let a line break
+   between them. The name sizes to its column so the longest word fits. */
+.text {
+  container-type: inline-size;
+}
+
+.nameLine {
+  display: block;
+  white-space: nowrap;
+  overflow: clip;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.name {
+  margin-top: 14px;
+  font-size: clamp(2.5rem, 20cqi, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  margin-left: -0.03em;
+}
+
+.summary {
+  margin-top: clamp(24px, 4vh, 40px);
+  font-size: clamp(1.125rem, 1.35vw, 1.25rem);
+  line-height: 1.5;
+  max-width: 34rem;
+}
+
+.built {
+  margin-top: 12px;
+  font-size: 1.0625rem;
+  max-width: 34rem;
+  color: var(--soft);
+}
+
+.chapters[data-tween="true"] .built,
+.chapters[data-tween="true"] .facts dt,
+.chapters[data-tween="true"] .note {
+  color: var(--page-soft);
+}
+
+.facts {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+  font-size: 0.9375rem;
+  max-width: 34rem;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 12px;
+}
+
+.facts dt {
+  color: var(--soft);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  margin-top: 32px;
+  padding: 0 24px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.link:hover {
+  opacity: 0.8;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+}
+
+.note {
+  margin-top: 32px;
+  font-size: 0.9375rem;
+  color: var(--soft);
+}
+
+.card {
+  position: relative;
+}
+
+.tint {
+  position: absolute;
+  inset: -1px;
+  border-radius: 12px;
+  background: var(--page-bg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* A plain browser frame around the live-site screenshot. */
+.browser {
+  overflow: clip;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.55);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  background: #f1f1f1;
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.url {
+  padding: 3px 14px;
+  border-radius: 6px;
+  background: #fff;
+  color: #555;
+  font-size: 0.8125rem;
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Three phone screens for products that only live on mobile. The middle
+   one stands forward. */
+.phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 28px);
+  align-items: center;
+  padding-inline: 4%;
+}
+
+.phone {
+  overflow: clip;
+  border: 6px solid #111;
+  border-radius: 28px;
+  background: #111;
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
+}
+
+.phone:nth-child(2) {
+  transform: translateY(-8%);
+}
+
+.phone .shot {
+  border-radius: 22px;
+}
+
+.rail {
+  display: none;
+}
+
+/* Desktop reel. Set by motion.tsx only when motion is allowed: every
+   chapter sits in the same pinned stage, text on the left, screens on the
+   right, positioned by scroll. */
+.chapters[data-reel="true"] {
+  position: relative;
+  height: 100svh;
+  overflow: clip;
+}
+
+.chapters[data-reel="true"] .chapter {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.chapters[data-reel="true"] .inner {
+  height: 100%;
+  min-height: 0;
+}
+
+.chapters[data-reel="true"] .text,
+.chapters[data-reel="true"] .visual {
+  pointer-events: auto;
+}
+
+.chapters[data-reel="true"] .card {
+  will-change: transform;
+}
+
+.chapters[data-reel="true"] .rail {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(24px, 5vh, 48px);
+  z-index: 2;
+}
+
+/* Progress as a thin timeline along the bottom, one tick per project. */
+.track {
+  position: relative;
+  height: 28px;
+}
+
+.track::before,
+.fill {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: currentColor;
+}
+
+.track::before {
+  opacity: 0.25;
+}
+
+.fill {
+  height: 2px;
+  margin-top: -0.5px;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.tick {
+  position: absolute;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tick span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: var(--page-bg);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.tick[aria-current="true"] span {
+  background: currentColor;
+  transform: scale(1.3);
+}
+
+.tick:hover span {
+  transform: scale(1.3);
+}
+
+/* Short laptop screens: the pinned stage must hold the longest project
+   (three-line name, two paragraphs, facts and link) above the timeline. */
+@media (max-height: 820px) {
+  .chapters[data-reel="true"] .name {
+    font-size: min(20cqi, 11.5vh);
+  }
+
+  .chapters[data-reel="true"] .summary {
+    margin-top: 16px;
+    font-size: 1.0625rem;
+  }
+
+  .chapters[data-reel="true"] .built {
+    font-size: 1rem;
+  }
+
+  .chapters[data-reel="true"] .facts {
+    margin-top: 16px;
+    gap: 6px;
+  }
+
+  .chapters[data-reel="true"] .link,
+  .chapters[data-reel="true"] .note {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+  }
+
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding-block: 64px;
+    row-gap: 36px;
+  }
+
+  .name {
+    font-size: clamp(2.5rem, 20cqi, 5rem);
+  }
+
+  .phone {
+    border-width: 4px;
+    border-radius: 18px;
+  }
+
+  .phone .shot {
+    border-radius: 14px;
+  }
+}

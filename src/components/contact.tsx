@@ -1,103 +1,47 @@
-"use client";
-
+import { person } from "@/content/site";
+import { ArrowDown, ArrowUpRight } from "./icons";
 import styles from "./contact.module.css";
-
-const LINKS = [
-  { k: "Email", v: "fatan.aminullah.j@gmail.com", href: "mailto:fatan.aminullah.j@gmail.com" },
-  { k: "LinkedIn", v: "/in/fatanaminullah", href: "https://linkedin.com/in/fatanaminullah" },
-  { k: "GitHub", v: "@fatanaminullah", href: "https://github.com/fatanaminullah" },
-  { k: "Read.cv", v: "fatan", href: "#" },
-];
+import { Words } from "./split";
 
 export default function Contact() {
   return (
-    <section id="contact" className={styles.contact}>
-      <div className={styles.inner}>
-        <div className={styles.label}>
-          <span>(Let&rsquo;s talk)</span> / 06
-        </div>
-
-        <h2 className="reveal-line">
-          <span>
-            Let&rsquo;s build something <em>together</em>.
-          </span>
+    <footer id="contact" className={styles.contact} aria-labelledby="contact-title">
+      <div className="wrap">
+        <h2 id="contact-title" className={styles.title} aria-label="Have a product to build?" data-split>
+          <Words text="Have a product to build?" />
         </h2>
+        <p className={styles.lede}>
+          Tell me what it should do and when it needs to ship.
+        </p>
 
-        <div className={`${styles.ctaRow} reveal-fade`}>
-          <a href="mailto:fatan.aminullah.j@gmail.com" data-cursor="link">
-            Start a project
-            <span className={styles.arrow}>→</span>
-          </a>
-          <a
-            href="#"
-            className={styles.ctaSecondary}
-            data-cursor="link"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById("askFab")?.click();
-            }}
-          >
-            Ask Fatan
-            <span className={`${styles.arrow} ${styles.arrowDark}`}>?</span>
-          </a>
-        </div>
+        <a className={styles.email} href={`mailto:${person.email}`} data-email data-magnetic>
+          <span className={styles.emailText}>{person.email}</span>
+          <ArrowUpRight className={styles.emailIcon} />
+        </a>
 
-        <div className={styles.row}>
-          {LINKS.map((l) => (
-            <a
-              key={l.k}
-              href={l.href}
-              target="_blank"
-              rel="noopener"
-              data-cursor="link"
-            >
-              {l.k}
-              <span className={styles.linkV}>{l.v}</span>
-            </a>
+        <ul className={styles.links}>
+          {person.links.map((l) => (
+            <li key={l.label}>
+              <a href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.label}
+                <ArrowUpRight className={styles.icon} />
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </li>
           ))}
-        </div>
+          <li>
+            <a href={person.cv} download>
+              CV (PDF)
+              <ArrowDown className={styles.icon} />
+            </a>
+          </li>
+        </ul>
 
-        <div className={styles.colophon}>
-          <div className={styles.big}>
-            &ldquo;Warm, natural, intentional. Every element has room to
-            breathe.&rdquo;
-          </div>
-          <div className={styles.col}>
-            <h5>Stack</h5>
-            <ul>
-              <li>Next.js</li>
-              <li>TypeScript</li>
-              <li>R3F / GSAP</li>
-            </ul>
-          </div>
-          <div className={styles.col}>
-            <h5>Type</h5>
-            <ul>
-              <li>Fraunces</li>
-              <li>Inter</li>
-              <li>JetBrains Mono</li>
-            </ul>
-          </div>
-          <div className={styles.col}>
-            <h5>Studio</h5>
-            <ul>
-              <li>Antikode · Jakarta</li>
-              <li>UTC+7</li>
-              <li>Available Q2 &rsquo;26</li>
-            </ul>
-          </div>
-        </div>
-
-        <div className={styles.foot}>
-          <div>&copy; 2026 Fatan Aminullah · Crafted in Jakarta</div>
-          <div>
-            Press{" "}
-            <span className={styles.kbd}>Ctrl</span>{" "}
-            <span className={styles.kbd}>`</span> for terminal
-          </div>
-          <div>v2.0 · Earth edition</div>
+        <div className={styles.base}>
+          <span>&copy; {new Date().getFullYear()} {person.name}</span>
+          <span>{person.city}</span>
         </div>
       </div>
-    </section>
+    </footer>
   );
 }

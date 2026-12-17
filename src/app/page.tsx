@@ -1,17 +1,24 @@
-"use client";
-
-import dynamic from "next/dynamic";
-import ComingSoon from "@/components/coming-soon";
-
-const CustomCursor = dynamic(() => import("@/components/custom-cursor"), { ssr: false });
+import Header from "@/components/header";
+import Hero from "@/components/hero";
+import Work from "@/components/work";
+import Experience from "@/components/experience";
+import Contact from "@/components/contact";
+import Motion from "@/components/motion";
 
 export default function Home() {
   return (
     <>
-      <div className="paper" />
-      <div className="vignette" />
-      <CustomCursor />
-      <ComingSoon />
+      <a href="#work" className="skip">
+        Skip to work
+      </a>
+      <Header />
+      <main>
+        <Hero />
+        <Work />
+        <Experience />
+      </main>
+      <Contact />
+      <Motion />
     </>
   );
 }
