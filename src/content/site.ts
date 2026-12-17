@@ -15,7 +15,7 @@ export const person = {
   ],
   summary:
     "Seven years of shipping web and mobile products end to end, from database schema and APIs to polished interfaces and production releases.",
-  now: "Right now I build for AiYO, a community app company in Jakarta, and for Weaver, a French product agency, alongside independent clients in loyalty, e-commerce and logistics.",
+  now: "Currently a fullstack developer at AiYO in Jakarta, on a fixed-term contract with Weaver, a French SaaS agency, and consulting part-time for clients in loyalty, e-commerce and logistics.",
 };
 
 export type Project = {
@@ -48,7 +48,7 @@ export const projects: Project[] = [
     name: "Sushiro Loyalty",
     context: "Independent",
     kind: "Loyalty platform for a restaurant chain",
-    status: "Live since Sep 2026",
+    status: "In production since Sep 2026",
     summary:
       "Points, tiers, vouchers, transfers and receipt QR earning for Sushiro's restaurants in Indonesia.",
     built: "Built the Go API with a locked point ledger, the Laravel admin CMS and the Mailjet CRM sync.",
@@ -114,57 +114,63 @@ export const projects: Project[] = [
 
 export type Place = {
   name: string;
+  role: string;
   what: string;
-  role?: string;
   period?: string;
   highlight?: boolean;
   detail: string;
 };
 
+// Current work. No dates here on purpose: the site leads with projects,
+// not a dated job timeline. Role wording matches the CV exactly.
 export const now: Place[] = [
   {
     name: "AiYO",
-    what: "Community app company, Jakarta",
+    role: "Fullstack Developer",
+    what: "Community management app company, Jakarta, remote",
     detail:
-      "Live products across AiYO's partner ecosystem: database migrations, APIs, back offices, mobile apps and production releases, deployed on Dokploy and Cloudflare Pages.",
+      "Own several live products in AiYO's partner ecosystem across the full stack: database migrations, APIs, back offices, mobile apps and production releases, deployed on Dokploy and Cloudflare Pages.",
   },
   {
     name: "Weaver",
-    what: "French product agency, remote with a French team",
+    role: "Internal Developer, fixed-term contract",
+    what: "French SaaS agency, remote with a French team",
     highlight: true,
     detail:
-      "Product work for French clients in Next.js and Supabase (Postgres, Auth, RLS, Realtime), from French specifications through client acceptance rounds and PR-based releases. Shipped Plick, a B2B SaaS now in client production, and built For'Expert, a training management platform with an LMS connector, automated quotes, agreements and certificates, and e-signature gating.",
+      "French client products in Next.js, TypeScript and Supabase (Postgres, Auth, RLS, Realtime), from French specifications through client acceptance rounds and PR-based releases. Shipped Plick, a B2B SaaS now in client production, and built For'Expert, a training management platform with an LMS connector, automated quotes, agreements and certificates, and e-signature gating.",
   },
   {
-    name: "Independent",
-    what: "Since 2020",
+    name: "Independent consulting",
+    role: "Fullstack Developer, freelance, part-time alongside employment",
+    what: "Loyalty, e-commerce, logistics and document systems",
     detail:
       "Client projects end to end: requirements, estimates, delivery and maintenance, bringing in freelance developers and designers when a project needs more hands.",
   },
 ];
 
+// Dates copied exactly from the CV. Keep them in step with LinkedIn.
 export const before: Place[] = [
   {
     name: "Antikode",
-    what: "Digital agency",
-    role: "Senior Frontend Developer, then Frontend Developer",
-    period: "2021 to 2026",
+    role: "Senior Frontend Developer (Jul 2024 \u2013 May 2026), Frontend Developer (Aug 2021 \u2013 Jul 2024)",
+    what: "Digital agency, Tangerang Selatan",
+    period: "Aug 2021 \u2013 May 2026",
     detail:
-      "Shared leadership of the frontend division and mentored four developers. Built sites across 30+ client projects, including Cinema XXI, Tokio Marine, Peruri and Karafuru.",
+      "Shared leadership of the frontend division and mentored four frontend developers. Built websites across 30+ client projects, including Cinema XXI, Tokio Marine, Peruri and Karafuru.",
   },
   {
     name: "Emporia Digital",
-    what: "Fintech products",
     role: "Frontend Developer",
-    period: "2020 to 2021",
+    what: "Tangerang Selatan",
+    period: "Aug 2020 \u2013 Aug 2021",
     detail:
       "Three React Native apps and an admin dashboard; set up GitLab CI/CD and the React template every new project started from.",
   },
   {
     name: "Anabatic Technologies",
-    what: "Banking software",
     role: "Frontend Developer",
-    period: "2019 to 2020",
+    what: "Tangerang Selatan",
+    period: "Jul 2019 \u2013 Aug 2020",
     detail: "Six projects in a year: mobile banking, mobile agent apps and admin dashboards in React Native and React.",
   },
 ];

@@ -9,12 +9,13 @@ An animated, scroll-driven site with a strong look, on a performance budget (mob
 
 Cut as gimmicks: Ask AI panel, terminal, theme tweaks panel, custom cursor, fake coordinates, paper grain and vignette, marquee, colophon, mono labels, invented metrics.
 
-## Decisions in force (defaults until Fatan says otherwise)
+## Decisions in force (updated 17 Dec 2026, 23:09, after the CV review)
 
-- Work presented project first; no side-by-side dated timeline of AiYO and Weaver, and the word "fulltime" is not used.
-- Weaver named as an international client highlight: "Weaver, French product agency, remote with a French team"; shipped Plick (in client production) and built For'Expert. (For'Expert has no production environment, so it says "built", not "shipped to production".)
+- Consistent with the updated CV (23:07): AiYO named as the current role (Fullstack Developer); Weaver as "Internal Developer, fixed-term contract" with Weaver, a French SaaS agency, shown as the international client highlight (Plick shipped and in client production, For'Expert built); independent consulting as "Fullstack Developer, freelance, part-time alongside employment".
+- Projects lead. Current roles carry no dates, so there is no dated timeline of current jobs. The only dates are past roles and project status lines, copied exactly from the CV.
+- Rumah Duka stays out. Greenland Society Club and Bodypack are in.
+- No relocation, Singapore or job-hunting line anywhere. Availability reads "Open to selected projects".
 - Text cards and public live links only; no screenshots of private back offices.
-- Availability line: "Open to selected projects".
 - One typeface: Schibsted Grotesk.
 
 ## Structure as built
@@ -22,7 +23,7 @@ Cut as gimmicks: Ask AI panel, terminal, theme tweaks panel, custom cursor, fake
 1. Header: name, Work, Experience (hidden under 560px), Contact, CV download. Turns dark over dark sections; tucks away while reading down, returns on scroll up.
 2. Hero: big name, "Senior Fullstack Developer, Jakarta", CV summary line, current clients line, Email me and Download CV, availability, portrait.
 3. Selected work (dark section): Plick, Sushiro Loyalty, Streamline Cargo, Greenland Society Club, HICE Gaming, Bodypack, Pocari Sweat. Rumah Duka removed. Desktop has a sticky project index that marks the project in view and jumps on click.
-4. Who I build for: Weaver highlight, AiYO, Independent; Before: Antikode, Emporia Digital, Anabatic (with years); Tools in the CV's four groups.
+4. Where I work: AiYO, Weaver (highlight), independent consulting; Before: Antikode, Emporia Digital, Anabatic with CV dates; Tools in the CV's four groups.
 5. Contact (dark): big email link, LinkedIn, GitHub, CV PDF.
 
 ## Type, colour, motion
@@ -40,5 +41,6 @@ Cut as gimmicks: Ask AI panel, terminal, theme tweaks panel, custom cursor, fake
 
 - Merge target (`main` replaces the coming-soon page, or `development` first).
 - Year labels on projects were left out where the CV has no year (HICE, Bodypack, Pocari).
-- The CV PDF in `public/` is the 15 Dec 2026 vault version and includes his phone number.
+- The CV PDF in `public/` is the 17 Dec 2026 (23:07) vault version and includes his phone number.
+- Dates match the CV; LinkedIn could not be checked from here (login wall), so Fatan should confirm the LinkedIn dates match.
 - OG image is generated (`src/app/opengraph-image.tsx`); the old "Coming soon" OG image was not carried over.

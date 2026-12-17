@@ -2,37 +2,31 @@ import { before, now, skills } from "@/content/site";
 import styles from "./experience.module.css";
 
 export default function Experience() {
-  const highlight = now.find((p) => p.highlight);
-  const rest = now.filter((p) => !p.highlight);
-
   return (
     <section id="experience" className={styles.section} aria-labelledby="exp-title">
       <div className="wrap">
         <div className={styles.top}>
           <h2 id="exp-title" className={styles.title}>
-            Who I build for
+            Where I work
           </h2>
           <p className={styles.lede}>
             Remote by default, working from Jakarta in English and Indonesian.
           </p>
         </div>
 
-        {highlight && (
-          <div className={styles.feature}>
-            <div className={styles.featureHead}>
-              <h3 className={styles.featureName}>{highlight.name}</h3>
-              <p className={styles.what}>{highlight.what}</p>
-            </div>
-            <p className={styles.featureDetail}>{highlight.detail}</p>
-          </div>
-        )}
-
-        <div className={styles.pair}>
-          {rest.map((p) => (
-            <div key={p.name} className={styles.place}>
-              <h3 className={styles.placeName}>{p.name}</h3>
-              <p className={styles.what}>{p.what}</p>
-              <p className={styles.detail}>{p.detail}</p>
+        <div className={styles.now}>
+          {now.map((p) => (
+            <div
+              key={p.name}
+              className={styles.feature}
+              data-highlight={p.highlight ? "true" : undefined}
+            >
+              <div>
+                <h3 className={styles.featureName}>{p.name}</h3>
+                <p className={styles.role}>{p.role}</p>
+                <p className={styles.what}>{p.what}</p>
+              </div>
+              <p className={styles.featureDetail}>{p.detail}</p>
             </div>
           ))}
         </div>
@@ -46,7 +40,9 @@ export default function Experience() {
                 <span className={styles.rowPeriod}>{p.period}</span>
               </div>
               <p className={styles.rowRole}>
-                {p.role}, {p.what.toLowerCase()}
+                {p.role}
+                <br />
+                {p.what}
               </p>
               <p className={styles.rowDetail}>{p.detail}</p>
             </li>
