@@ -8,8 +8,9 @@ import { useEffect } from "react";
  * for LCP. Every effect starts from the visible, static layout: if this
  * file never runs, the page is complete and readable.
  *
- * Motion thesis: the portrait's backdrop grows into the room the work
- * lives in. Everything else supports that one move.
+ * Motion stays calm: smooth scroll, the portrait drifting in its frame,
+ * headings and project rules arriving once, and a curved edge that
+ * flattens into the contact band.
  */
 export default function Motion() {
   useEffect(() => {
@@ -60,17 +61,15 @@ export default function Motion() {
       }
 
       const ctx = gsap.context(() => {
-        /* Header: border after the first scroll, night tone over dark
-           surfaces, tucks away while reading down, returns on scroll up. */
+        /* Header: border after the first scroll, night tone over the dark
+           contact band, tucks away while reading down, returns on scroll up. */
         if (header) {
-          const nights = gsap.utils.toArray<HTMLElement>(
-            "[data-work-stage], #contact, [data-hero-arch]",
-          );
+          const nights = gsap.utils.toArray<HTMLElement>("#contact");
           const setTone = () => {
             const y = header.offsetHeight / 2;
             const over = nights.some((el) => {
               const r = el.getBoundingClientRect();
-              return r.top <= y && r.bottom >= y && r.left <= 0 && r.right >= window.innerWidth;
+              return r.top <= y && r.bottom >= y;
             });
             header.dataset.tone = over ? "night" : "day";
           };
@@ -90,152 +89,60 @@ export default function Motion() {
           setTone();
         }
 
-        /* Project index: one bar slides to the project in view. */
-        const bar = document.querySelector<HTMLElement>("[data-index-bar]");
-        gsap.utils.toArray<HTMLElement>("[data-project]").forEach((el) => {
-          const link = document.querySelector<HTMLElement>(
-            `[data-index-link="${el.dataset.project}"]`,
-          );
-          if (!link) return;
-          ScrollTrigger.create({
-            trigger: el,
-            start: "top 55%",
-            end: "bottom 55%",
-            onToggle: (self) => {
-              link.dataset.active = String(self.isActive);
-              if (self.isActive && bar) {
-                gsap.to(bar, {
-                  y: link.offsetTop,
-                  height: link.offsetHeight,
-                  duration: reduce ? 0 : 0.7,
-                  ease: "expo.out",
-                  overwrite: true,
-                });
-              }
-            },
-          });
-        });
-
         const mm = gsap.matchMedia();
-
-        mm.add(
-          {
-            desktop: "(min-width: 901px)",
-            mobile: "(max-width: 900px)",
-            motion: "(prefers-reduced-motion: no-preference)",
-          },
-          (c) => {
-            const { desktop, mobile, motion } = c.conditions as Record<string, boolean>;
-            if (!motion) return;
-
-            const hero = document.querySelector<HTMLElement>("[data-hero]");
-            const arch = document.querySelector<HTMLElement>("[data-hero-arch]");
-            const chars = gsap.utils.toArray<HTMLElement>("[data-hero-name] .char");
-
-            if (desktop && hero && arch) {
-              /* Hero is pinned while its backdrop grows to fill the screen
-                 in the work section's colour; the name lifts away letter by
-                 letter. When the pin releases, the work is already there. */
-              // Layout sizes, not getBoundingClientRect: the rect includes
-              // the arch's current transform.
-              const coverScale = () => {
-                const w = arch.offsetWidth;
-                const h = arch.offsetHeight;
-                const portrait = arch.offsetParent as HTMLElement | null;
-                const pr = portrait?.getBoundingClientRect();
-                const cx = pr ? pr.left + pr.width / 2 : window.innerWidth / 2;
-                const needX = (2 * Math.max(cx, window.innerWidth - cx)) / w;
-                const needY = hero.offsetHeight / h;
-                return Math.max(needX, needY) * 1.6;
-              };
-
-              const tl = gsap.timeline({
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+          /* Portrait: the photo drifts inside its frame while the hero
+             leaves, and the name lifts a little faster than the page. */
+          const hero = document.querySelector<HTMLElement>("[data-hero]");
+          if (hero) {
+            gsap
+              .timeline({
                 defaults: { ease: "none" },
-                scrollTrigger: {
-                  trigger: hero,
-                  start: "top top",
-                  end: "+=110%",
-                  pin: true,
-                  scrub: 0.8,
-                  invalidateOnRefresh: true,
-                },
-              });
+                scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
+              })
+              .fromTo("[data-hero-media]", { yPercent: 0, scale: 1.08 }, { yPercent: 10, scale: 1.08 }, 0)
+              .fromTo("[data-hero-name]", { yPercent: 0 }, { yPercent: -18 }, 0);
+          }
 
-              // fromTo with explicit rest values: these elements also run a CSS
-              // load animation, and GSAP must not adopt its in-flight values.
-              tl.fromTo(
-                chars,
-                { yPercent: 0, y: 0, rotate: 0 },
-                { yPercent: -115, rotate: -4, stagger: { each: 0.025, from: "end" }, duration: 0.45 },
-                0,
-              )
-                .to("[data-hero-intro]", { y: -90, autoAlpha: 0, duration: 0.4 }, 0.05)
-                .fromTo(
-                  "[data-hero-img]",
-                  { scale: 1, yPercent: 0, y: 0 },
-                  { scale: 0.86, yPercent: 6, transformOrigin: "50% 100%", duration: 0.5 },
-                  0.15,
-                )
-                .fromTo(arch, { scale: 1, y: 0 }, { scale: coverScale, duration: 0.85, ease: "power2.in" }, 0.1)
-                .to("[data-hero-img]", { autoAlpha: 0, duration: 0.25 }, 0.6);
-            }
+          /* Headings rise word by word the first time they arrive. */
+          gsap.utils.toArray<HTMLElement>("[data-split]").forEach((h) => {
+            gsap.from(h.querySelectorAll(".word > span"), {
+              yPercent: 110,
+              duration: 1,
+              ease: "expo.out",
+              stagger: 0.07,
+              scrollTrigger: { trigger: h, start: "top 85%", once: true },
+            });
+          });
 
-            if (mobile && hero) {
-              /* Phones: no pin. The name lifts away and the portrait sinks
-                 slightly as the page moves on. */
-              gsap
-                .timeline({
-                  defaults: { ease: "none" },
-                  scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 },
-                })
-                .fromTo(chars, { yPercent: 0, y: 0, rotate: 0 }, { yPercent: -60, stagger: { each: 0.015, from: "end" } }, 0)
-                .to("[data-hero-portrait]", { yPercent: 12 }, 0);
-
-              /* The work section opens from an inset card to full bleed. */
-              const stage = document.querySelector<HTMLElement>("[data-work-stage]");
-              if (stage) {
-                gsap.fromTo(
-                  stage,
-                  { clipPath: "inset(0px 16px 0px 16px round 24px)" },
-                  {
-                    clipPath: "inset(0px 0px 0px 0px round 0px)",
-                    ease: "none",
-                    scrollTrigger: { trigger: stage, start: "top bottom", end: "top 25%", scrub: 0.5 },
-                  },
-                );
-              }
-            }
-
-            /* Headings rise word by word the first time they arrive. */
-            gsap.utils.toArray<HTMLElement>("[data-split]").forEach((h) => {
-              gsap.from(h.querySelectorAll(".word > span"), {
-                yPercent: 110,
-                rotate: 3,
-                duration: 1,
+          /* Project rows: each rule draws across as its row arrives. */
+          gsap.utils.toArray<HTMLElement>("[data-row]").forEach((row) => {
+            gsap.fromTo(
+              row.querySelector("[data-rule]"),
+              { scaleX: 0 },
+              {
+                scaleX: 1,
+                duration: 1.2,
                 ease: "expo.out",
-                stagger: 0.07,
-                scrollTrigger: { trigger: h, start: "top 85%", once: true },
-              });
-            });
+                scrollTrigger: { trigger: row, start: "top 92%", once: true },
+              },
+            );
+          });
 
-            /* Each project draws its rule and its name rises out of a mask
-               as it arrives. Body text is never hidden. */
-            gsap.utils.toArray<HTMLElement>("[data-project]").forEach((el) => {
-              gsap
-                .timeline({
-                  defaults: { ease: "none" },
-                  scrollTrigger: { trigger: el, start: "top 92%", end: "top 50%", scrub: 0.5 },
-                })
-                .fromTo(el.querySelector("[data-rule]"), { scaleX: 0 }, { scaleX: 1 }, 0)
-                .fromTo(
-                  el.querySelector("[data-project-name]"),
-                  { clipPath: "inset(0% 0% 100% 0%)", yPercent: 40 },
-                  { clipPath: "inset(0% 0% -20% 0%)", yPercent: 0 },
-                  0,
-                );
-            });
-          },
-        );
+          /* The sand band's curved edge flattens as the contact band arrives. */
+          const curve = document.querySelector<HTMLElement>("[data-curve]");
+          if (curve) {
+            gsap.fromTo(
+              curve,
+              { scaleY: 1 },
+              {
+                scaleY: 0,
+                ease: "none",
+                scrollTrigger: { trigger: "#contact", start: "top bottom", end: "top 30%", scrub: true },
+              },
+            );
+          }
+        });
 
         /* Magnetic calls to action on precise pointers. */
         if (finePointer && !reduce) {
@@ -262,8 +169,20 @@ export default function Motion() {
         }
       });
 
-      // Fonts with display: optional can change metrics after first paint.
+      // Fonts with display: optional can change metrics after first paint,
+      // and opening a project row changes the page height.
       document.fonts?.ready.then(() => ScrollTrigger.refresh());
+      let refreshTimer = 0;
+      const ro = new ResizeObserver(() => {
+        clearTimeout(refreshTimer);
+        refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+      });
+      const main = document.querySelector("main");
+      if (main) ro.observe(main);
+      disposers.push(() => {
+        ro.disconnect();
+        clearTimeout(refreshTimer);
+      });
 
       cleanup = () => {
         ctx.revert();

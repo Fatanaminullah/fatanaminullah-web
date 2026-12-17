@@ -28,6 +28,8 @@ export type Project = {
   built: string;
   stack: string[];
   link?: { href: string; label: string };
+  /** Screenshot of the public live site, in public/previews. Public sites only. */
+  preview?: string;
 };
 
 export const projects: Project[] = [
@@ -42,6 +44,7 @@ export const projects: Project[] = [
     built: "Built from MVP through V3, from French specifications and client acceptance rounds.",
     stack: ["Next.js", "TypeScript", "Supabase", "Brevo"],
     link: { href: "https://tikliq.fr", label: "tikliq.fr" },
+    preview: "/previews/plick.jpg",
   },
   {
     slug: "sushiro",
@@ -54,6 +57,7 @@ export const projects: Project[] = [
     built: "Built the Go API with a locked point ledger, the Laravel admin CMS and the Mailjet CRM sync.",
     stack: ["Go", "Gin", "sqlc", "Redis", "Laravel 12", "Mailjet"],
     link: { href: "https://sushiropoints.co.id", label: "sushiropoints.co.id" },
+    preview: "/previews/sushiro.jpg",
   },
   {
     slug: "streamline",
@@ -66,6 +70,7 @@ export const projects: Project[] = [
     built: "Rebuilt it, then kept it running under a maintenance contract, including the Next.js 16 and PostgreSQL 17 upgrades.",
     stack: ["Next.js", "Supabase", "PostgreSQL", "Google Maps"],
     link: { href: "https://www.streamlinecargo.id", label: "streamlinecargo.id" },
+    preview: "/previews/streamline.jpg",
   },
   {
     slug: "greenland",
@@ -88,6 +93,7 @@ export const projects: Project[] = [
     built: "Led a three-person team through the build.",
     stack: ["Shopify Hydrogen", "Jubelio POS", "Webhooks"],
     link: { href: "https://hicegaming.com", label: "hicegaming.com" },
+    preview: "/previews/hice.jpg",
   },
   {
     slug: "bodypack",
@@ -99,6 +105,7 @@ export const projects: Project[] = [
     built: "Primary developer and project owner; delivered the Braze push notification and analytics integration before handing the project over.",
     stack: ["Shopify Hydrogen", "Remix", "Tailwind CSS", "GSAP", "Braze"],
     link: { href: "https://www.bodypack.com", label: "bodypack.com" },
+    preview: "/previews/bodypack.jpg",
   },
   {
     slug: "pocari",
@@ -109,6 +116,7 @@ export const projects: Project[] = [
     built: "Frontend development during my time at Antikode.",
     stack: ["Next.js", "GSAP", "Three.js", "Matter.js"],
     link: { href: "https://www.pocarisweat.id", label: "pocarisweat.id" },
+    preview: "/previews/pocari.jpg",
   },
 ];
 

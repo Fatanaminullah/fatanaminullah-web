@@ -1,8 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import "./globals.css";
 
-const grotesk = Schibsted_Grotesk({
+const display = Funnel_Display({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-display-face",
+  display: "optional",
+});
+
+const sans = Funnel_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "optional",
@@ -31,21 +38,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#eef0f6",
+  themeColor: "#f6f1e5",
 };
-
-// Review aid while Fatan picks a palette: ?theme=cobalt|oxblood|forest,
-// remembered in localStorage. Remove once a theme is chosen.
-const themeScript = `(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=q||localStorage.getItem("theme");if(t&&/^(cobalt|oxblood|forest)$/.test(t)){document.documentElement.dataset.theme=t;localStorage.setItem("theme",t)}}catch(e){}})()`;
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={grotesk.variable} data-theme="cobalt" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -15,19 +15,19 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "#121211",
-          color: "#edece8",
+          background: "#2a160e",
+          color: "#f6f1e5",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 28, color: "#ff7158", fontWeight: 600 }}>
+        <div style={{ display: "flex", fontSize: 28, color: "#c9b8a8", fontWeight: 600 }}>
           fatanaminullah.com
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 132, fontWeight: 800, letterSpacing: "-0.05em", lineHeight: 0.9 }}>
+          <div style={{ fontSize: 132, fontWeight: 700, letterSpacing: "-0.05em", lineHeight: 0.9 }}>
             Fatan Aminullah
           </div>
-          <div style={{ marginTop: 28, fontSize: 40, color: "#a5a39c" }}>
+          <div style={{ marginTop: 28, fontSize: 40, color: "#c9b8a8" }}>
             Senior Fullstack Developer, Jakarta
           </div>
         </div>

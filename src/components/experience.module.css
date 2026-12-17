@@ -1,4 +1,7 @@
 .section {
+  position: relative;
+  z-index: 1;
+  background: var(--paper-2);
   padding-block: clamp(96px, 16vh, 176px) clamp(64px, 10vh, 120px);
 }
 
@@ -11,7 +14,7 @@
 
 .title {
   font-size: clamp(2.75rem, 5.6vw, 5.25rem);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.045em;
 }
@@ -37,20 +40,36 @@
   border-top: 1px solid var(--ink);
 }
 
-.feature[data-highlight="true"] {
-  border-top: 3px solid var(--accent);
+.tag {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 4px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Curved edge into the contact band; flattens as it scrolls in. */
+.curve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: clamp(56px, 10vw, 140px);
+  background: var(--paper-2);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  transform-origin: top;
+  pointer-events: none;
 }
 
 .featureName {
   font-size: clamp(2.25rem, 4.2vw, 3.75rem);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.045em;
 }
 
-.feature[data-highlight="true"] .what {
-  color: var(--accent);
-}
 
 .featureDetail {
   font-size: clamp(1.125rem, 1.4vw, 1.3125rem);

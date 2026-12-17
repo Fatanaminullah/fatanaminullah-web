@@ -26,6 +26,7 @@ export default function Experience() {
                 <h3 className={styles.featureName}>{p.name}</h3>
                 <p className={styles.role}>{p.role}</p>
                 <p className={styles.what}>{p.what}</p>
+                {p.highlight && <p className={styles.tag}>International client</p>}
               </div>
               <p className={styles.featureDetail}>{p.detail}</p>
             </div>
@@ -60,6 +61,7 @@ export default function Experience() {
           ))}
         </div>
       </div>
+      <div className={styles.curve} data-curve aria-hidden="true" />
     </section>
   );
 }

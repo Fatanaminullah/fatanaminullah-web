@@ -1,58 +1,23 @@
-:root,
-[data-theme="cobalt"] {
-  --paper: #eef0f6;
-  --paper-2: #e2e5ef;
-  --ink: #0b1026;
-  --ink-2: #4a5170;
-  --line: rgb(11 16 38 / 0.14);
-  --accent: #2433d6;
+:root {
+  /* Palette after unhide.be: cream, sand, stone, bark, coffee. No accent colour. */
+  --paper: #f6f1e5;
+  --paper-2: #ece5d6;
+  --stone: #c3bcb1;
+  --taupe: #897770;
+  --ink: #2a160e;
+  --ink-2: #6e5a51;
+  --line: rgb(42 22 14 / 0.16);
 
-  --night: #1b2bd4;
-  --night-2: #2333dc;
-  --moon: #f3f4ff;
-  --moon-2: #c3c9ff;
-  --night-line: rgb(243 244 255 / 0.22);
-  --accent-night: #ffd84a;
-  --status: #1f7a4a;
-}
-
-/* Alternatives for review: open the page with ?theme=oxblood or ?theme=forest. */
-[data-theme="oxblood"] {
-  --paper: #f1ebe3;
-  --paper-2: #e7dfd4;
-  --ink: #1e0f0c;
-  --ink-2: #66504a;
-  --line: rgb(30 15 12 / 0.14);
-  --accent: #b23a1e;
-
-  --night: #4a1018;
-  --night-2: #57141d;
-  --moon: #f7ede6;
-  --moon-2: #dcbfb6;
-  --night-line: rgb(247 237 230 / 0.18);
-  --accent-night: #ff8a5c;
-  --status: #2f7d4f;
-}
-
-[data-theme="forest"] {
-  --paper: #e8ece4;
-  --paper-2: #dde3d8;
-  --ink: #0c1a12;
-  --ink-2: #4b5a50;
-  --line: rgb(12 26 18 / 0.14);
-  --accent: #2e6a2a;
-
-  --night: #0f2c20;
-  --night-2: #143627;
-  --moon: #edf3e9;
-  --moon-2: #a9c2b2;
-  --night-line: rgb(237 243 233 / 0.16);
-  --accent-night: #cfff5e;
-  --status: #2e6a2a;
+  --night: #2a160e;
+  --moon: #f6f1e5;
+  --moon-2: #c9b8a8;
+  --night-line: rgb(246 241 229 / 0.18);
+  --status: #3d7a4e;
 }
 
 :root {
   --font: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --gutter: clamp(20px, 4vw, 56px);
   --max: 1440px;
@@ -108,9 +73,10 @@ body {
 h1,
 h2,
 h3 {
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -140,12 +106,12 @@ button {
 }
 
 ::selection {
-  background: var(--accent);
+  background: var(--ink);
   color: var(--paper);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid currentColor;
   outline-offset: 3px;
   border-radius: 2px;
 }

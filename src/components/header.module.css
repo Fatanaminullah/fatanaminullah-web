@@ -36,7 +36,8 @@
 }
 
 .mark {
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: 1rem;
   letter-spacing: -0.01em;
   text-decoration: none;
