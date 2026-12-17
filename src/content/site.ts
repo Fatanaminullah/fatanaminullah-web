@@ -30,11 +30,14 @@ export type Project = {
   link?: { href: string; label: string };
   /** Screenshot of the public live site, in public/previews. Public sites only. */
   preview?: string;
+  /** Chapter colours, sampled from the product's own live site or brand scale. */
+  color: { bg: string; ink: string; soft: string };
 };
 
 export const projects: Project[] = [
   {
     slug: "plick",
+    color: { bg: "#594ed2", ink: "#ffffff", soft: "#ebe9fb" },
     name: "Plick",
     context: "Weaver",
     kind: "B2B SaaS for sports clubs",
@@ -48,6 +51,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sushiro",
+    color: { bg: "#ac2024", ink: "#ffffff", soft: "#f3d2d3" },
     name: "Sushiro Loyalty",
     context: "Independent",
     kind: "Loyalty platform for a restaurant chain",
@@ -61,6 +65,7 @@ export const projects: Project[] = [
   },
   {
     slug: "streamline",
+    color: { bg: "#025e99", ink: "#ffffff", soft: "#cfe3f0" },
     name: "Streamline Cargo",
     context: "Independent",
     kind: "Cargo operations system",
@@ -74,6 +79,7 @@ export const projects: Project[] = [
   },
   {
     slug: "greenland",
+    color: { bg: "#9a3412", ink: "#ffffff", soft: "#f6d9c8" },
     name: "Greenland Society Club",
     context: "AiYO",
     kind: "Event ticketing inside a community app",
@@ -85,6 +91,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hice",
+    color: { bg: "#1f2c52", ink: "#ffffff", soft: "#c9cfe0" },
     name: "HICE Gaming",
     context: "Independent",
     kind: "Headless e-commerce with loyalty",
@@ -97,6 +104,7 @@ export const projects: Project[] = [
   },
   {
     slug: "bodypack",
+    color: { bg: "#59070b", ink: "#ffffff", soft: "#e8c9ca" },
     name: "Bodypack",
     context: "Antikode",
     kind: "Headless storefront for a bags and apparel brand",
@@ -109,6 +117,7 @@ export const projects: Project[] = [
   },
   {
     slug: "pocari",
+    color: { bg: "#1ea3ea", ink: "#0d2e4d", soft: "#0d2e4d" },
     name: "Pocari Sweat",
     context: "Antikode",
     kind: "Brand website",

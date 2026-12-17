@@ -1,158 +1,94 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { projects } from "@/content/site";
 import { ArrowUpRight } from "./icons";
 import { Words } from "./split";
 import styles from "./work.module.css";
 
+/** One full-screen chapter per project, each in its product's own colour.
+ *  Without script every chapter carries its colour; with motion on, the
+ *  section's colour eases from one product to the next (see motion.tsx). */
 export default function Work() {
-  const [open, setOpen] = useState<string | null>(projects[0].slug);
-  const [hover, setHover] = useState<string | null>(null);
-  const [previews, setPreviews] = useState(false);
-  const preview = useRef<HTMLDivElement>(null);
-
-  // The preview follows the cursor on fine pointers only. Mounted on first
-  // hover so the screenshots never compete with the first paint.
-  useEffect(() => {
-    if (!previews || !preview.current) return;
-    const el = preview.current;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0;
-    let x = innerWidth / 2;
-    let y = innerHeight / 2;
-    let cx = x;
-    let cy = y;
-    const move = (e: PointerEvent) => {
-      x = e.clientX;
-      y = e.clientY;
-    };
-    const tick = () => {
-      cx += (x - cx) * (reduce ? 1 : 0.16);
-      cy += (y - cy) * (reduce ? 1 : 0.16);
-      el.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-      raf = requestAnimationFrame(tick);
-    };
-    addEventListener("pointermove", move, { passive: true });
-    raf = requestAnimationFrame(tick);
-    return () => {
-      removeEventListener("pointermove", move);
-      cancelAnimationFrame(raf);
-    };
-  }, [previews]);
-
-  const fine = () => matchMedia("(hover: hover) and (pointer: fine)").matches;
-
   return (
-    <section id="work" className={styles.work} aria-labelledby="work-title">
-      <div className="wrap">
-        <div className={styles.top}>
-          <h2 id="work-title" className={styles.title} aria-label="Selected work" data-split>
-            <Words text="Selected work" />
-          </h2>
-          <p className={styles.lede}>
-            Products I built or led, live or in client production. Open a row for what I did and the stack.
-          </p>
-        </div>
-
-        <div className={styles.cols} aria-hidden="true">
-          <span>Project</span>
-          <span>What it is</span>
-          <span>For</span>
-          <span>Status</span>
-        </div>
-
-        <ol
-          className={styles.list}
-          onPointerEnter={() => fine() && setPreviews(true)}
-          onPointerLeave={() => setHover(null)}
-        >
-          {projects.map((p) => {
-            const isOpen = open === p.slug;
-            return (
-              <li key={p.slug} id={p.slug} className={styles.row} data-open={isOpen} data-row>
-                <span className={styles.rule} data-rule aria-hidden="true" />
-                <h3 className={styles.heading}>
-                  <button
-                    type="button"
-                    className={styles.toggle}
-                    aria-expanded={isOpen}
-                    aria-controls={`${p.slug}-detail`}
-                    onClick={() => setOpen(isOpen ? null : p.slug)}
-                    onPointerEnter={() => setHover(p.preview ? p.slug : null)}
-                  >
-                    <span className={styles.name}>{p.name}</span>
-                    <span className={styles.kind}>{p.kind}</span>
-                    <span className={styles.context}>{p.context}</span>
-                    <span className={styles.status}>{p.status ?? (p.link ? "Live" : "")}</span>
-                    <span className={styles.meta} aria-hidden="true">
-                      {[p.context, p.status ?? (p.link ? "Live" : "")].filter(Boolean).join(", ")}
-                    </span>
-                    <span className={styles.plus} aria-hidden="true" />
-                  </button>
-                </h3>
-
-                <div
-                  id={`${p.slug}-detail`}
-                  className={styles.detail}
-                  role="region"
-                  aria-label={`${p.name} details`}
-                  inert={!isOpen}
-                >
-                  <div className={styles.detailInner}>
-                    <div className={styles.copy}>
-                      <p className={styles.summary}>{p.summary}</p>
-                      <p className={styles.built}>{p.built}</p>
-                    </div>
-                    <dl className={styles.facts}>
-                      <div>
-                        <dt>Stack</dt>
-                        <dd>{p.stack.join(", ")}</dd>
-                      </div>
-                      <div>
-                        <dt>Link</dt>
-                        <dd>
-                          {p.link ? (
-                            <a className={styles.link} href={p.link.href} target="_blank" rel="noopener noreferrer">
-                              {p.link.label}
-                              <ArrowUpRight className={styles.icon} />
-                              <span className="visually-hidden"> (opens in a new tab)</span>
-                            </a>
-                          ) : (
-                            "Inside the client\u2019s app, no public page"
-                          )}
-                        </dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+    <section id="work" className={styles.work} aria-labelledby="work-title" data-work>
+      <div className={`wrap ${styles.top}`}>
+        <h2 id="work-title" className={styles.title} aria-label="Selected work" data-split>
+          <Words text="Selected work" />
+        </h2>
+        <p className={styles.lede}>
+          Products I built or led, live or in client production. Each one in its own colours.
+        </p>
       </div>
 
-      {previews && (
-        <div ref={preview} className={styles.preview} data-visible={hover !== null} aria-hidden="true">
-          <div className={styles.previewCard}>
-            {projects
-              .filter((p) => p.preview)
-              .map((p) => (
-                <Image
-                  key={p.slug}
-                  src={p.preview!}
-                  alt=""
-                  width={1000}
-                  height={625}
-                  sizes="380px"
-                  className={styles.previewImg}
-                  data-active={hover === p.slug}
-                />
-              ))}
-          </div>
-        </div>
-      )}
+      <div className={styles.chapters} data-chapters>
+        {projects.map((p) => (
+          <article
+            key={p.slug}
+            id={p.slug}
+            className={styles.chapter}
+            style={{ "--bg": p.color.bg, "--ink": p.color.ink, "--soft": p.color.soft } as CSSProperties}
+            data-chapter
+            aria-labelledby={`${p.slug}-name`}
+          >
+            <div className={`wrap ${styles.inner}`}>
+              <div className={styles.text}>
+                <p className={styles.meta}>
+                  {p.context}, {/^[A-Z][a-z]/.test(p.kind) ? p.kind.charAt(0).toLowerCase() + p.kind.slice(1) : p.kind}
+                </p>
+                <h3 id={`${p.slug}-name`} className={styles.name} data-chapter-name>
+                  {p.name}
+                </h3>
+                <p className={styles.summary}>{p.summary}</p>
+                <p className={styles.built}>{p.built}</p>
+
+                <dl className={styles.facts}>
+                  <div>
+                    <dt>Stack</dt>
+                    <dd>{p.stack.join(", ")}</dd>
+                  </div>
+                  {(p.status || p.link) && (
+                    <div>
+                      <dt>Status</dt>
+                      <dd>{p.status ?? "Live"}</dd>
+                    </div>
+                  )}
+                </dl>
+
+                {p.link && (
+                  <a className={styles.link} href={p.link.href} target="_blank" rel="noopener noreferrer" data-magnetic>
+                    Visit {p.link.label}
+                    <ArrowUpRight className={styles.icon} />
+                    <span className="visually-hidden"> (opens in a new tab)</span>
+                  </a>
+                )}
+              </div>
+
+              <div className={styles.visual} data-chapter-visual>
+                {p.preview && p.link ? (
+                  <figure className={styles.browser}>
+                    <div className={styles.bar} aria-hidden="true">
+                      <span className={styles.url}>{p.link.label}</span>
+                    </div>
+                    <Image
+                      src={p.preview}
+                      alt={`The live ${p.name} site`}
+                      width={1000}
+                      height={625}
+                      sizes="(max-width: 900px) 92vw, 52vw"
+                      className={styles.shot}
+                    />
+                  </figure>
+                ) : (
+                  <div className={styles.private}>
+                    <p className={styles.privateTitle}>Inside the client&rsquo;s app</p>
+                    <p>Members reach it from inside Greenland&rsquo;s own app, so there is no public page to show.</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }

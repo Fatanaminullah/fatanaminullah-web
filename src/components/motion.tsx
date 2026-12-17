@@ -115,19 +115,73 @@ export default function Motion() {
             });
           });
 
-          /* Project rows: each rule draws across as its row arrives. */
-          gsap.utils.toArray<HTMLElement>("[data-row]").forEach((row) => {
-            gsap.fromTo(
-              row.querySelector("[data-rule]"),
-              { scaleX: 0 },
-              {
-                scaleX: 1,
-                duration: 1.2,
-                ease: "expo.out",
-                scrollTrigger: { trigger: row, start: "top 92%", once: true },
-              },
-            );
-          });
+          /* Work chapters: the section's colour eases from one product to
+             the next, and each browser frame settles from a slight tilt. */
+          const wrap = document.querySelector<HTMLElement>("[data-chapters]");
+          const chapters = gsap.utils.toArray<HTMLElement>("[data-chapter]");
+          if (wrap && chapters.length) {
+            const read = (el: HTMLElement) => {
+              const cs = getComputedStyle(el);
+              return {
+                bg: cs.getPropertyValue("--bg").trim(),
+                ink: cs.getPropertyValue("--ink").trim(),
+                soft: cs.getPropertyValue("--soft").trim(),
+              };
+            };
+            const colors = chapters.map(read);
+            const set = (i: number, duration = 0.8) =>
+              gsap.to(wrap, {
+                "--chapters-bg": colors[i].bg,
+                "--chapters-ink": colors[i].ink,
+                "--chapters-soft": colors[i].soft,
+                duration,
+                ease: "power2.out",
+                overwrite: true,
+              });
+            gsap.set(wrap, {
+              "--chapters-bg": colors[0].bg,
+              "--chapters-ink": colors[0].ink,
+              "--chapters-soft": colors[0].soft,
+            });
+            wrap.dataset.tween = "true";
+            chapters.forEach((ch, i) => {
+              ScrollTrigger.create({
+                trigger: ch,
+                start: "top 55%",
+                end: "bottom 55%",
+                onEnter: () => set(i),
+                onEnterBack: () => set(i),
+              });
+              const frame = ch.querySelector("[data-chapter-visual] > *");
+              if (frame) {
+                gsap.fromTo(
+                  frame,
+                  { rotateX: 14, rotateZ: -2, yPercent: 14, scale: 0.92 },
+                  {
+                    rotateX: 0,
+                    rotateZ: 0,
+                    yPercent: 0,
+                    scale: 1,
+                    ease: "none",
+                    scrollTrigger: { trigger: ch, start: "top bottom", end: "top 20%", scrub: true },
+                  },
+                );
+              }
+              const name = ch.querySelector("[data-chapter-name]");
+              if (name) {
+                gsap.from(name, {
+                  yPercent: 40,
+                  opacity: 0,
+                  duration: 1,
+                  ease: "expo.out",
+                  scrollTrigger: { trigger: ch, start: "top 70%", once: true },
+                });
+              }
+            });
+            disposers.push(() => {
+              delete wrap.dataset.tween;
+            });
+          }
 
           /* The sand band's curved edge flattens as the contact band arrives. */
           const curve = document.querySelector<HTMLElement>("[data-curve]");
