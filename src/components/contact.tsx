@@ -28,18 +28,6 @@ export default function Contact() {
             Start a project
             <span className={styles.arrow}>→</span>
           </a>
-          <a
-            href="#"
-            className={styles.ctaSecondary}
-            data-cursor="link"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById("askFab")?.click();
-            }}
-          >
-            Ask Fatan
-            <span className={`${styles.arrow} ${styles.arrowDark}`}>?</span>
-          </a>
         </div>
 
         <div className={styles.row}>
@@ -90,11 +78,6 @@ export default function Contact() {
 
         <div className={styles.foot}>
           <div>&copy; 2026 Fatan Aminullah · Crafted in Jakarta</div>
-          <div>
-            Press{" "}
-            <span className={styles.kbd}>Ctrl</span>{" "}
-            <span className={styles.kbd}>`</span> for terminal
-          </div>
           <div>v2.0 · Earth edition</div>
         </div>
       </div>

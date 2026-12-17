@@ -10,8 +10,6 @@ import Experience from "@/components/experience";
 import Contact from "@/components/contact";
 
 const CustomCursor = dynamic(() => import("@/components/custom-cursor"), { ssr: false });
-const AskPanel = dynamic(() => import("@/components/ask-panel"), { ssr: false });
-const Terminal = dynamic(() => import("@/components/terminal"), { ssr: false });
 const Tweaks = dynamic(() => import("@/components/tweaks"), { ssr: false });
 const RevealInit = dynamic(() => import("@/components/reveal-init"), { ssr: false });
 
@@ -30,8 +28,6 @@ export default function Home() {
         <Experience />
         <Contact />
       </main>
-      <AskPanel />
-      <Terminal />
       <Tweaks />
       <RevealInit />
     </>

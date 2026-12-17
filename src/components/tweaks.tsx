@@ -103,9 +103,6 @@ export default function Tweaks() {
           <option value="false">System</option>
         </select>
       </label>
-      <div className={styles.hint}>
-        Press <b>Ctrl + `</b> for terminal mode.
-      </div>
 
       {/* Toggle button */}
       <button
