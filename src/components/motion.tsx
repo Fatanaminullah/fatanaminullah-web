@@ -126,9 +126,11 @@ export default function Motion() {
         };
         // Step -1 is the page's own cream, so the section eases out of the
         // page into the first product instead of starting on a hard edge.
-        const colors = [page, ...productColors];
+        // After the last product the page eases into the sand of the
+        // Experience band, so no section ever sits on a split background.
+        const sand = { ...page, bg: root.getPropertyValue("--paper-2").trim() };
+        const colors = [page, ...productColors, sand];
         const paint = (p: number) => {
-          if (!work) return;
           const q = gsap.utils.clamp(0, colors.length - 1, p + 1);
           const i = Math.min(Math.floor(q), colors.length - 2);
           const t = q - i;
@@ -138,16 +140,19 @@ export default function Motion() {
           // Text never blends: it takes whichever side's ink reads better on
           // the background at this exact moment.
           const side = contrast(bg, a.ink) >= contrast(bg, b.ink) ? a : b;
-          work.style.setProperty("--chapters-bg", bg);
-          work.style.setProperty("--chapters-ink", side.ink);
+          const html = document.documentElement.style;
+          html.setProperty("--page-bg", bg);
+          html.setProperty("--page-ink", side.ink);
           // Mid-blend, the page's muted brown gets too faint: use full ink.
-          const soft = side === page && t > 0.02 ? page.ink : side.soft;
-          work.style.setProperty("--chapters-soft", soft);
+          const muted = (side === page || side === sand) && t > 0.02 && t < 0.98;
+          const soft = muted ? page.ink : side.soft;
+          html.setProperty("--page-soft", soft);
         };
         const clearPaint = () => {
-          work?.style.removeProperty("--chapters-bg");
-          work?.style.removeProperty("--chapters-ink");
-          work?.style.removeProperty("--chapters-soft");
+          const html = document.documentElement.style;
+          html.removeProperty("--page-bg");
+          html.removeProperty("--page-ink");
+          html.removeProperty("--page-soft");
         };
 
         if (wrap && work && chapters.length > 1) {
@@ -161,6 +166,14 @@ export default function Motion() {
               end: "top 20%",
               onUpdate: (self) => paint(self.progress - 1),
               onLeaveBack: () => paint(-1),
+            });
+            /* Last product into the Experience band's sand. */
+            ScrollTrigger.create({
+              trigger: "#experience",
+              start: "top 85%",
+              end: "top 35%",
+              onUpdate: (self) => paint(chapters.length - 1 + self.progress),
+              onLeave: () => paint(chapters.length),
             });
             return () => {
               delete work.dataset.tween;
@@ -181,7 +194,7 @@ export default function Motion() {
               wrap.dataset.reel = "true";
               wrap.dataset.tween = "true";
 
-              const render = (p: number) => {
+              const render = (p: number, withPaint = true) => {
                 const spacing = window.innerHeight * 0.74;
                 parts.forEach(({ text, card, tint }, i) => {
                   const d = i - p;
@@ -202,9 +215,14 @@ export default function Motion() {
                 });
                 const active = Math.round(p);
                 rail.forEach((b, i) => b.setAttribute("aria-current", String(i === active)));
-                paint(p);
+                if (withPaint) paint(p);
               };
 
+              // isActive can read true mid-refresh, so check the real scroll.
+              const inside = (self: ScrollTrigger) => {
+                const y = self.scroll();
+                return y >= self.start && y <= self.end;
+              };
               const st = ScrollTrigger.create({
                 trigger: wrap,
                 start: "top top",
@@ -213,10 +231,10 @@ export default function Motion() {
                 refreshPriority: 1,
                 invalidateOnRefresh: true,
                 snap: { snapTo: 1 / (n - 1), duration: { min: 0.3, max: 0.8 }, delay: 0.1, ease: "power2.inOut" },
-                onUpdate: (self) => render(self.progress * (n - 1)),
-                onRefresh: (self) => render(self.progress * (n - 1)),
+                onUpdate: (self) => render(self.progress * (n - 1), inside(self)),
+                onRefresh: (self) => render(self.progress * (n - 1), inside(self)),
               });
-              render(0);
+              render(0, false);
 
               const go = (e: Event) => {
                 const i = Number((e.currentTarget as HTMLElement).dataset.goto);

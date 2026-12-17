@@ -28,7 +28,7 @@
 .role {
   font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
   font-weight: 500;
-  color: var(--ink-2);
+  color: var(--page-soft);
 }
 
 .name {
@@ -89,7 +89,7 @@
 
 .now {
   margin-top: 12px;
-  color: var(--ink-2);
+  color: var(--page-soft);
   font-size: 1.0625rem;
 }
 
@@ -117,8 +117,8 @@
 }
 
 .primary {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--page-ink);
+  color: var(--page-bg);
 }
 
 .primary:hover {
@@ -126,12 +126,12 @@
 }
 
 .secondary {
-  border: 1px solid var(--ink);
+  border: 1px solid currentColor;
 }
 
 .secondary:hover {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--page-ink);
+  color: var(--page-bg);
 }
 
 .icon {
@@ -145,7 +145,7 @@
   gap: 10px;
   margin-top: 24px;
   font-size: 0.9375rem;
-  color: var(--ink-2);
+  color: var(--page-soft);
 }
 
 .dot {

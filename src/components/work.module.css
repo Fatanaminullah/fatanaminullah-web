@@ -2,16 +2,8 @@
   position: relative;
 }
 
-/* With motion on, the whole section, heading included, takes its colour
-   from motion.tsx: cream at the top, easing into each product in turn. */
-.work[data-tween="true"] {
-  background: var(--chapters-bg);
-  color: var(--chapters-ink);
-}
-
-.work[data-tween="true"] .lede {
-  color: var(--chapters-soft);
-}
+/* With motion on, the page itself changes colour (see motion.tsx), so the
+   chapters drop their own backgrounds and read the page's colours. */
 
 .top {
   display: grid;
@@ -27,7 +19,7 @@
 }
 
 .lede {
-  color: var(--ink-2);
+  color: var(--page-soft);
   max-width: 30rem;
 }
 
@@ -85,8 +77,9 @@
 }
 
 .chapters[data-tween="true"] .built,
-.chapters[data-tween="true"] .facts dt {
-  color: var(--chapters-soft);
+.chapters[data-tween="true"] .facts dt,
+.chapters[data-tween="true"] .note {
+  color: var(--page-soft);
 }
 
 .facts {
@@ -144,7 +137,7 @@
   position: absolute;
   inset: -1px;
   border-radius: 12px;
-  background: var(--chapters-bg, var(--bg));
+  background: var(--page-bg);
   opacity: 0;
   pointer-events: none;
 }

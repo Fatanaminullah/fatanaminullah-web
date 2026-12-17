@@ -13,6 +13,13 @@
   --moon-2: #c9b8a8;
   --night-line: rgb(246 241 229 / 0.18);
   --status: #3d7a4e;
+
+  /* The page's live colours. motion.tsx eases these through each product's
+     colours while the work section is on screen; everything that sits on
+     the page background reads them. */
+  --page-bg: var(--paper);
+  --page-ink: var(--ink);
+  --page-soft: var(--ink-2);
 }
 
 :root {
@@ -59,8 +66,8 @@ html.lenis body {
 }
 
 body {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--page-bg);
+  color: var(--page-ink);
   font-family: var(--font);
   font-size: 1.125rem;
   line-height: 1.55;

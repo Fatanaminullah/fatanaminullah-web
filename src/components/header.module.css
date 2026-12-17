@@ -3,8 +3,8 @@
   inset: 0 0 auto;
   z-index: 50;
   height: var(--header-h);
-  color: var(--ink);
-  background: var(--paper);
+  color: var(--page-ink);
+  background: var(--page-bg);
   border-bottom: 1px solid transparent;
   transition:
     background-color 0.35s var(--ease-out),
@@ -14,7 +14,7 @@
 }
 
 .header[data-scrolled="true"] {
-  border-bottom-color: var(--line);
+  border-bottom-color: color-mix(in srgb, currentColor 16%, transparent);
 }
 
 .header[data-tone="night"] {

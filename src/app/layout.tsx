@@ -18,7 +18,7 @@ const sans = Funnel_Sans({
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || "https://fatanaminullah.com";
 
-const title = "Fatan Aminullah, Senior Fullstack Developer in Jakarta";
+const title = "Fatan Aminullah, Senior Fullstack Developer";
 const description =
   "Fatan Aminullah is a senior fullstack developer in Jakarta with seven years of shipping web and mobile products end to end: loyalty platforms, SaaS, e-commerce and logistics systems.";
 

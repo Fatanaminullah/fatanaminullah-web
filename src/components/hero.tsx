@@ -13,7 +13,7 @@ export default function Hero() {
       <div className={`wrap ${styles.grid}`}>
         <div className={styles.copy}>
         <p className={styles.role}>
-          {person.role}, {person.city.split(",")[0]}
+          {person.role}
         </p>
 
         <h1 className={styles.name} aria-label={person.name} data-hero-name>
