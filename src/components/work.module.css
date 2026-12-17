@@ -54,8 +54,15 @@
   opacity: 0.85;
 }
 
+/* Letters are separate spans so they can roll; never let a line break
+   between them. The name sizes to its column so the longest word fits. */
+.text {
+  container-type: inline-size;
+}
+
 .nameLine {
   display: block;
+  white-space: nowrap;
   overflow: clip;
   padding-bottom: 0.1em;
   margin-bottom: -0.1em;
@@ -63,7 +70,7 @@
 
 .name {
   margin-top: 14px;
-  font-size: clamp(3rem, 7vw, 7.5rem);
+  font-size: clamp(2.5rem, 20cqi, 7.5rem);
   line-height: 0.92;
   letter-spacing: -0.045em;
   margin-left: -0.03em;
@@ -322,7 +329,7 @@
   }
 
   .name {
-    font-size: clamp(2.75rem, 14vw, 5rem);
+    font-size: clamp(2.5rem, 20cqi, 5rem);
   }
 
   .phone {
