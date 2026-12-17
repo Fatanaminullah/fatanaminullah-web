@@ -121,8 +121,23 @@
   height: 16px;
 }
 
-.visual {
-  perspective: 1400px;
+.note {
+  margin-top: 32px;
+  font-size: 0.9375rem;
+  color: var(--soft);
+}
+
+.card {
+  position: relative;
+}
+
+.tint {
+  position: absolute;
+  inset: -1px;
+  border-radius: 12px;
+  background: var(--chapters-bg, var(--bg));
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* A plain browser frame around the live-site screenshot. */
@@ -131,7 +146,6 @@
   border-radius: 10px;
   background: #fff;
   box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.55);
-  will-change: transform;
 }
 
 .bar {
@@ -157,23 +171,104 @@
   height: auto;
 }
 
-.private {
+/* Three phone screens for products that only live on mobile. The middle
+   one stands forward. */
+.phones {
   display: grid;
-  align-content: end;
-  gap: 10px;
-  aspect-ratio: 16 / 11;
-  padding: clamp(24px, 3vw, 40px);
-  border: 1px solid currentColor;
-  border-radius: 10px;
-  font-size: 1.0625rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 28px);
+  align-items: center;
+  padding-inline: 4%;
 }
 
-.privateTitle {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.75rem, 3vw, 2.75rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
+.phone {
+  overflow: clip;
+  border: 6px solid #111;
+  border-radius: 28px;
+  background: #111;
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
+}
+
+.phone:nth-child(2) {
+  transform: translateY(-8%);
+}
+
+.phone .shot {
+  border-radius: 22px;
+}
+
+.rail {
+  display: none;
+}
+
+/* Desktop reel. Set by motion.tsx only when motion is allowed: every
+   chapter sits in the same pinned stage, text on the left, screens on the
+   right, positioned by scroll. */
+.chapters[data-reel="true"] {
+  position: relative;
+  height: 100svh;
+  overflow: clip;
+}
+
+.chapters[data-reel="true"] .chapter {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.chapters[data-reel="true"] .inner {
+  height: 100%;
+  min-height: 0;
+}
+
+.chapters[data-reel="true"] .text,
+.chapters[data-reel="true"] .visual {
+  pointer-events: auto;
+}
+
+.chapters[data-reel="true"] .visual {
+  perspective: 1600px;
+}
+
+.chapters[data-reel="true"] .card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.chapters[data-reel="true"] .rail {
+  position: absolute;
+  right: clamp(12px, 2vw, 32px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 4px;
+  z-index: 2;
+}
+
+.rail button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.rail span {
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.35;
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+
+.rail button[aria-current="true"] span {
+  opacity: 1;
+  transform: scaleY(1.5);
 }
 
 @media (max-width: 900px) {
@@ -193,8 +288,12 @@
     font-size: clamp(2.75rem, 14vw, 5rem);
   }
 
-  .private {
-    aspect-ratio: auto;
-    min-height: 200px;
+  .phone {
+    border-width: 4px;
+    border-radius: 18px;
+  }
+
+  .phone .shot {
+    border-radius: 14px;
   }
 }

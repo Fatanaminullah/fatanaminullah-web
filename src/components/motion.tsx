@@ -90,6 +90,143 @@ export default function Motion() {
         }
 
         const mm = gsap.matchMedia();
+
+        /* Work. Desktop with motion: the chapters become one pinned stage.
+           Text switches on the left, the screens run past as a tilted reel
+           on the right, the colour eases between products and the scroll
+           snaps to each one. Created first, with refreshPriority, so every
+           trigger further down the page measures the pin's extra length. */
+        const wrap = document.querySelector<HTMLElement>("[data-chapters]");
+        const chapters = gsap.utils.toArray<HTMLElement>("[data-chapter]");
+        const colors = chapters.map((el) => {
+          const cs = getComputedStyle(el);
+          return {
+            bg: cs.getPropertyValue("--bg").trim(),
+            ink: cs.getPropertyValue("--ink").trim(),
+            soft: cs.getPropertyValue("--soft").trim(),
+          };
+        });
+        const paint = (p: number) => {
+          if (!wrap) return;
+          const i = Math.min(Math.floor(p), colors.length - 2);
+          const t = gsap.utils.clamp(0, 1, p - i);
+          const a = colors[Math.max(i, 0)];
+          const b = colors[Math.min(i + 1, colors.length - 1)];
+          wrap.style.setProperty("--chapters-bg", gsap.utils.interpolate(a.bg, b.bg, t));
+          wrap.style.setProperty("--chapters-ink", t < 0.5 ? a.ink : b.ink);
+          wrap.style.setProperty("--chapters-soft", t < 0.5 ? a.soft : b.soft);
+        };
+
+        if (wrap && chapters.length > 1) {
+          mm.add(
+            "(min-width: 1025px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)",
+            () => {
+              const n = chapters.length;
+              const parts = chapters.map((ch) => ({
+                text: ch.querySelector<HTMLElement>("[data-chapter-text]"),
+                card: ch.querySelector<HTMLElement>("[data-card]"),
+                tint: ch.querySelector<HTMLElement>("[data-tint]"),
+              }));
+              const rail = gsap.utils.toArray<HTMLButtonElement>("[data-goto]");
+              wrap.dataset.reel = "true";
+              wrap.dataset.tween = "true";
+
+              const render = (p: number) => {
+                const spacing = window.innerHeight * 0.74;
+                parts.forEach(({ text, card, tint }, i) => {
+                  const d = i - p;
+                  const ad = Math.abs(d);
+                  if (text) {
+                    const o = gsap.utils.clamp(0, 1, 1 - ad * 2.6);
+                    text.style.opacity = String(o);
+                    text.style.visibility = o < 0.02 ? "hidden" : "visible";
+                    text.style.transform = `translate3d(0, ${d * 90}px, 0)`;
+                  }
+                  if (card) {
+                    const s = 1 - Math.min(ad, 1) * 0.14;
+                    card.style.visibility = ad > 1.8 ? "hidden" : "visible";
+                    card.style.transform =
+                      `translate3d(0, ${d * spacing}px, 0) rotateX(10deg) rotateY(-18deg) rotateZ(-4deg) scale(${s})`;
+                  }
+                  if (tint) tint.style.opacity = String(Math.min(ad, 1) * 0.7);
+                });
+                const active = Math.round(p);
+                rail.forEach((b, i) => b.setAttribute("aria-current", String(i === active)));
+                paint(p);
+              };
+
+              const st = ScrollTrigger.create({
+                trigger: wrap,
+                start: "top top",
+                end: () => `+=${(n - 1) * window.innerHeight}`,
+                pin: true,
+                refreshPriority: 1,
+                invalidateOnRefresh: true,
+                snap: { snapTo: 1 / (n - 1), duration: { min: 0.3, max: 0.8 }, delay: 0.1, ease: "power2.inOut" },
+                onUpdate: (self) => render(self.progress * (n - 1)),
+                onRefresh: (self) => render(self.progress * (n - 1)),
+              });
+              render(0);
+
+              const go = (e: Event) => {
+                const i = Number((e.currentTarget as HTMLElement).dataset.goto);
+                const y = st.start + (i / (n - 1)) * (st.end - st.start);
+                if (lenis) lenis.scrollTo(y, { duration: 1.2 });
+                else window.scrollTo({ top: y, behavior: "smooth" });
+              };
+              rail.forEach((b) => b.addEventListener("click", go));
+
+              return () => {
+                rail.forEach((b) => {
+                  b.removeEventListener("click", go);
+                  b.removeAttribute("aria-current");
+                });
+                parts.forEach(({ text, card, tint }) => {
+                  text?.removeAttribute("style");
+                  card?.removeAttribute("style");
+                  tint?.removeAttribute("style");
+                });
+                delete wrap.dataset.reel;
+                delete wrap.dataset.tween;
+                wrap.style.removeProperty("--chapters-bg");
+                wrap.style.removeProperty("--chapters-ink");
+                wrap.style.removeProperty("--chapters-soft");
+              };
+            },
+          );
+
+          /* Stacked chapters with motion (phones, tablets): the colour still
+             eases from one product to the next. */
+          mm.add("(max-width: 1024px) and (prefers-reduced-motion: no-preference), (max-height: 619px) and (prefers-reduced-motion: no-preference)", () => {
+            wrap.dataset.tween = "true";
+            paint(0);
+            chapters.forEach((ch, i) => {
+              ScrollTrigger.create({
+                trigger: ch,
+                start: "top 55%",
+                end: "bottom 55%",
+                onToggle: (self) => {
+                  if (!self.isActive) return;
+                  const from = { p: Number(wrap.dataset.p ?? 0) };
+                  gsap.to(from, {
+                    p: i,
+                    duration: 0.8,
+                    ease: "power2.out",
+                    overwrite: true,
+                    onUpdate: () => {
+                      wrap.dataset.p = String(from.p);
+                      paint(from.p);
+                    },
+                  });
+                },
+              });
+            });
+            return () => {
+              delete wrap.dataset.tween;
+              delete wrap.dataset.p;
+            };
+          });
+        }
         mm.add("(prefers-reduced-motion: no-preference)", () => {
           /* Portrait: the photo drifts inside its frame while the hero
              leaves, and the name lifts a little faster than the page. */
@@ -114,74 +251,6 @@ export default function Motion() {
               scrollTrigger: { trigger: h, start: "top 85%", once: true },
             });
           });
-
-          /* Work chapters: the section's colour eases from one product to
-             the next, and each browser frame settles from a slight tilt. */
-          const wrap = document.querySelector<HTMLElement>("[data-chapters]");
-          const chapters = gsap.utils.toArray<HTMLElement>("[data-chapter]");
-          if (wrap && chapters.length) {
-            const read = (el: HTMLElement) => {
-              const cs = getComputedStyle(el);
-              return {
-                bg: cs.getPropertyValue("--bg").trim(),
-                ink: cs.getPropertyValue("--ink").trim(),
-                soft: cs.getPropertyValue("--soft").trim(),
-              };
-            };
-            const colors = chapters.map(read);
-            const set = (i: number, duration = 0.8) =>
-              gsap.to(wrap, {
-                "--chapters-bg": colors[i].bg,
-                "--chapters-ink": colors[i].ink,
-                "--chapters-soft": colors[i].soft,
-                duration,
-                ease: "power2.out",
-                overwrite: true,
-              });
-            gsap.set(wrap, {
-              "--chapters-bg": colors[0].bg,
-              "--chapters-ink": colors[0].ink,
-              "--chapters-soft": colors[0].soft,
-            });
-            wrap.dataset.tween = "true";
-            chapters.forEach((ch, i) => {
-              ScrollTrigger.create({
-                trigger: ch,
-                start: "top 55%",
-                end: "bottom 55%",
-                onEnter: () => set(i),
-                onEnterBack: () => set(i),
-              });
-              const frame = ch.querySelector("[data-chapter-visual] > *");
-              if (frame) {
-                gsap.fromTo(
-                  frame,
-                  { rotateX: 14, rotateZ: -2, yPercent: 14, scale: 0.92 },
-                  {
-                    rotateX: 0,
-                    rotateZ: 0,
-                    yPercent: 0,
-                    scale: 1,
-                    ease: "none",
-                    scrollTrigger: { trigger: ch, start: "top bottom", end: "top 20%", scrub: true },
-                  },
-                );
-              }
-              const name = ch.querySelector("[data-chapter-name]");
-              if (name) {
-                gsap.from(name, {
-                  yPercent: 40,
-                  opacity: 0,
-                  duration: 1,
-                  ease: "expo.out",
-                  scrollTrigger: { trigger: ch, start: "top 70%", once: true },
-                });
-              }
-            });
-            disposers.push(() => {
-              delete wrap.dataset.tween;
-            });
-          }
 
           /* The sand band's curved edge flattens as the contact band arrives. */
           const curve = document.querySelector<HTMLElement>("[data-curve]");

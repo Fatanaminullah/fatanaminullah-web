@@ -28,8 +28,12 @@ export type Project = {
   built: string;
   stack: string[];
   link?: { href: string; label: string };
-  /** Screenshot of the public live site, in public/previews. Public sites only. */
-  preview?: string;
+  /** What the reel shows: a desktop screenshot in a browser frame, or phone
+   *  screens for products that only exist on mobile. Files in public/previews.
+   *  Greenland's screens come from the app's own mock mode, never real data. */
+  media:
+    | { kind: "browser"; src: string }
+    | { kind: "phones"; srcs: [string, string, string] };
   /** Chapter colours, sampled from the product's own live site or brand scale. */
   color: { bg: string; ink: string; soft: string };
 };
@@ -47,7 +51,7 @@ export const projects: Project[] = [
     built: "Built from MVP through V3, from French specifications and client acceptance rounds.",
     stack: ["Next.js", "TypeScript", "Supabase", "Brevo"],
     link: { href: "https://tikliq.fr", label: "tikliq.fr" },
-    preview: "/previews/plick.jpg",
+    media: { kind: "browser", src: "/previews/plick.jpg" },
   },
   {
     slug: "sushiro",
@@ -61,7 +65,7 @@ export const projects: Project[] = [
     built: "Built the Go API with a locked point ledger, the Laravel admin CMS and the Mailjet CRM sync.",
     stack: ["Go", "Gin", "sqlc", "Redis", "Laravel 12", "Mailjet"],
     link: { href: "https://sushiropoints.co.id", label: "sushiropoints.co.id" },
-    preview: "/previews/sushiro.jpg",
+    media: { kind: "phones", srcs: ["/previews/sushiro-1.jpg", "/previews/sushiro-2.jpg", "/previews/sushiro-3.jpg"] },
   },
   {
     slug: "streamline",
@@ -75,7 +79,7 @@ export const projects: Project[] = [
     built: "Rebuilt it, then kept it running under a maintenance contract, including the Next.js 16 and PostgreSQL 17 upgrades.",
     stack: ["Next.js", "Supabase", "PostgreSQL", "Google Maps"],
     link: { href: "https://www.streamlinecargo.id", label: "streamlinecargo.id" },
-    preview: "/previews/streamline.jpg",
+    media: { kind: "browser", src: "/previews/streamline.jpg" },
   },
   {
     slug: "greenland",
@@ -88,6 +92,7 @@ export const projects: Project[] = [
       "Ticketing for Greenland, a white-label AiYO community app: a booking microsite embedded in the app, paid through AiYO's payment gateway.",
     built: "Built the microsite and the admin back office: events, quotas, ticket codes, payment methods, sales reports with CSV export and staff roles.",
     stack: ["React 19", "Hono", "Bun", "Prisma", "PostgreSQL"],
+    media: { kind: "phones", srcs: ["/previews/greenland-1.jpg", "/previews/greenland-2.jpg", "/previews/greenland-3.jpg"] },
   },
   {
     slug: "hice",
@@ -100,7 +105,7 @@ export const projects: Project[] = [
     built: "Led a three-person team through the build.",
     stack: ["Shopify Hydrogen", "Jubelio POS", "Webhooks"],
     link: { href: "https://hicegaming.com", label: "hicegaming.com" },
-    preview: "/previews/hice.jpg",
+    media: { kind: "browser", src: "/previews/hice.jpg" },
   },
   {
     slug: "bodypack",
@@ -113,7 +118,7 @@ export const projects: Project[] = [
     built: "Primary developer and project owner; delivered the Braze push notification and analytics integration before handing the project over.",
     stack: ["Shopify Hydrogen", "Remix", "Tailwind CSS", "GSAP", "Braze"],
     link: { href: "https://www.bodypack.com", label: "bodypack.com" },
-    preview: "/previews/bodypack.jpg",
+    media: { kind: "browser", src: "/previews/bodypack.jpg" },
   },
   {
     slug: "pocari",
@@ -125,7 +130,7 @@ export const projects: Project[] = [
     built: "Frontend development during my time at Antikode.",
     stack: ["Next.js", "GSAP", "Three.js", "Matter.js"],
     link: { href: "https://www.pocarisweat.id", label: "pocarisweat.id" },
-    preview: "/previews/pocari.jpg",
+    media: { kind: "browser", src: "/previews/pocari.jpg" },
   },
 ];
 
