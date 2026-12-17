@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Funnel_Display, Funnel_Sans } from "next/font/google";
+import { person } from "@/content/site";
 import "./globals.css";
 
 const display = Funnel_Display({
@@ -20,7 +21,20 @@ const siteUrl =
 
 const title = "Fatan Aminullah, Senior Fullstack Developer";
 const description =
-  "Fatan Aminullah is a senior fullstack developer in Jakarta with seven years of shipping web and mobile products end to end: loyalty platforms, SaaS, e-commerce and logistics systems.";
+  "Senior fullstack developer with seven years of shipping web and mobile products end to end: loyalty platforms, B2B SaaS, e-commerce and logistics. Selected work, experience and CV.";
+
+// Structured data so search engines read the page as one person's profile.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: person.name,
+  jobTitle: person.role,
+  url: siteUrl,
+  image: `${siteUrl}/portrait.jpg`,
+  email: `mailto:${person.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Jakarta", addressCountry: "ID" },
+  sameAs: person.links.map((l) => l.href),
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -35,6 +49,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: { card: "summary_large_image", title, description },
+  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = {
@@ -46,7 +61,13 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
