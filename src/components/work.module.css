@@ -2,6 +2,17 @@
   position: relative;
 }
 
+/* With motion on, the whole section, heading included, takes its colour
+   from motion.tsx: cream at the top, easing into each product in turn. */
+.work[data-tween="true"] {
+  background: var(--chapters-bg);
+  color: var(--chapters-ink);
+}
+
+.work[data-tween="true"] .lede {
+  color: var(--chapters-soft);
+}
+
 .top {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -23,9 +34,7 @@
 /* Each chapter carries its own colour. When motion runs, the chapters go
    transparent and the wrapper's colour eases between products instead. */
 .chapters {
-  --bg: transparent;
-  background: var(--chapters-bg, transparent);
-  color: var(--chapters-ink, inherit);
+  position: relative;
 }
 
 .chapter {

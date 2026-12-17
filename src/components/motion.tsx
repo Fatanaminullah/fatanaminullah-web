@@ -97,8 +97,15 @@ export default function Motion() {
            snaps to each one. Created first, with refreshPriority, so every
            trigger further down the page measures the pin's extra length. */
         const wrap = document.querySelector<HTMLElement>("[data-chapters]");
+        const work = document.querySelector<HTMLElement>("#work");
         const chapters = gsap.utils.toArray<HTMLElement>("[data-chapter]");
-        const colors = chapters.map((el) => {
+        const root = getComputedStyle(document.documentElement);
+        const page = {
+          bg: root.getPropertyValue("--paper").trim(),
+          ink: root.getPropertyValue("--ink").trim(),
+          soft: root.getPropertyValue("--ink-2").trim(),
+        };
+        const productColors = chapters.map((el) => {
           const cs = getComputedStyle(el);
           return {
             bg: cs.getPropertyValue("--bg").trim(),
@@ -106,18 +113,61 @@ export default function Motion() {
             soft: cs.getPropertyValue("--soft").trim(),
           };
         });
+        const lum = (c: string) => {
+          const [r, g, b] = gsap.utils.splitColor(c).map((v) => {
+            const x = v / 255;
+            return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const contrast = (x: string, y: string) => {
+          const [hi, lo] = [lum(x), lum(y)].sort((m, n) => n - m);
+          return (hi + 0.05) / (lo + 0.05);
+        };
+        // Step -1 is the page's own cream, so the section eases out of the
+        // page into the first product instead of starting on a hard edge.
+        const colors = [page, ...productColors];
         const paint = (p: number) => {
-          if (!wrap) return;
-          const i = Math.min(Math.floor(p), colors.length - 2);
-          const t = gsap.utils.clamp(0, 1, p - i);
-          const a = colors[Math.max(i, 0)];
-          const b = colors[Math.min(i + 1, colors.length - 1)];
-          wrap.style.setProperty("--chapters-bg", gsap.utils.interpolate(a.bg, b.bg, t));
-          wrap.style.setProperty("--chapters-ink", t < 0.5 ? a.ink : b.ink);
-          wrap.style.setProperty("--chapters-soft", t < 0.5 ? a.soft : b.soft);
+          if (!work) return;
+          const q = gsap.utils.clamp(0, colors.length - 1, p + 1);
+          const i = Math.min(Math.floor(q), colors.length - 2);
+          const t = q - i;
+          const a = colors[i];
+          const b = colors[i + 1];
+          const bg = gsap.utils.interpolate(a.bg, b.bg, t) as string;
+          // Text never blends: it takes whichever side's ink reads better on
+          // the background at this exact moment.
+          const side = contrast(bg, a.ink) >= contrast(bg, b.ink) ? a : b;
+          work.style.setProperty("--chapters-bg", bg);
+          work.style.setProperty("--chapters-ink", side.ink);
+          // Mid-blend, the page's muted brown gets too faint: use full ink.
+          const soft = side === page && t > 0.02 ? page.ink : side.soft;
+          work.style.setProperty("--chapters-soft", soft);
+        };
+        const clearPaint = () => {
+          work?.style.removeProperty("--chapters-bg");
+          work?.style.removeProperty("--chapters-ink");
+          work?.style.removeProperty("--chapters-soft");
         };
 
-        if (wrap && chapters.length > 1) {
+        if (wrap && work && chapters.length > 1) {
+          /* Cream into the first product while the heading scrolls up. */
+          mm.add("(prefers-reduced-motion: no-preference)", () => {
+            work.dataset.tween = "true";
+            paint(-1);
+            ScrollTrigger.create({
+              trigger: wrap,
+              start: "top 90%",
+              end: "top 20%",
+              onUpdate: (self) => paint(self.progress - 1),
+              onLeaveBack: () => paint(-1),
+            });
+            return () => {
+              delete work.dataset.tween;
+              clearPaint();
+            };
+          });
+
           mm.add(
             "(min-width: 1025px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)",
             () => {
@@ -188,9 +238,6 @@ export default function Motion() {
                 });
                 delete wrap.dataset.reel;
                 delete wrap.dataset.tween;
-                wrap.style.removeProperty("--chapters-bg");
-                wrap.style.removeProperty("--chapters-ink");
-                wrap.style.removeProperty("--chapters-soft");
               };
             },
           );
@@ -199,11 +246,11 @@ export default function Motion() {
              eases from one product to the next. */
           mm.add("(max-width: 1024px) and (prefers-reduced-motion: no-preference), (max-height: 619px) and (prefers-reduced-motion: no-preference)", () => {
             wrap.dataset.tween = "true";
-            paint(0);
             chapters.forEach((ch, i) => {
               ScrollTrigger.create({
                 trigger: ch,
-                start: "top 55%",
+                // The first chapter takes over where the cream-to-colour ease ends.
+                start: i === 0 ? "top 20%" : "top 55%",
                 end: "bottom 55%",
                 onToggle: (self) => {
                   if (!self.isActive) return;
@@ -237,7 +284,7 @@ export default function Motion() {
                 defaults: { ease: "none" },
                 scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
               })
-              .fromTo("[data-hero-media]", { yPercent: 0, scale: 1.08 }, { yPercent: 10, scale: 1.08 }, 0)
+              .fromTo("[data-hero-media]", { yPercent: 0 }, { yPercent: 8 }, 0)
               .fromTo("[data-hero-name]", { yPercent: 0 }, { yPercent: -18 }, 0);
           }
 
