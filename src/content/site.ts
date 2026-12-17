@@ -15,7 +15,7 @@ export const person = {
   ],
   summary:
     "Seven years of shipping web and mobile products end to end, from database schema and APIs to polished interfaces and production releases.",
-  now: "Currently a fullstack developer at AiYO in Jakarta, on a fixed-term contract with Weaver, a French SaaS agency, and consulting part-time for clients in loyalty, e-commerce and logistics.",
+  now: "Currently building SaaS and community products for clients in France and Indonesia, and consulting part-time on loyalty, e-commerce and logistics.",
 };
 
 export type Project = {
@@ -128,7 +128,7 @@ export const projects: Project[] = [
     kind: "Brand website",
     summary: "The brand site for Pocari Sweat Indonesia, built around scroll-driven animation.",
     built: "Main frontend developer at Antikode, building the pages and their scroll sequences.",
-    stack: ["Next.js", "TypeScript", "GSAP", "Framer Motion"],
+    stack: ["Next.js", "GSAP", "Framer Motion", "Three.js", "Matter.js"],
     link: { href: "https://www.pocarisweat.id", label: "pocarisweat.id" },
     media: { kind: "browser", src: "/previews/pocari.jpg" },
   },
