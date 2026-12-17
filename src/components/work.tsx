@@ -17,7 +17,7 @@ export default function Work() {
           <Words text="Selected work" />
         </h2>
         <p className={styles.lede}>
-          Products I built or led, live or in client production, each in its own colours.
+          Products I built or led, live or in client production.
         </p>
       </div>
 

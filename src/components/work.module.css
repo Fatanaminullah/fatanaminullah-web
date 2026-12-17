@@ -315,6 +315,33 @@
   transform: scale(1.3);
 }
 
+/* Short laptop screens: the pinned stage must hold the longest project
+   (three-line name, two paragraphs, facts and link) above the timeline. */
+@media (max-height: 820px) {
+  .chapters[data-reel="true"] .name {
+    font-size: min(20cqi, 11.5vh);
+  }
+
+  .chapters[data-reel="true"] .summary {
+    margin-top: 16px;
+    font-size: 1.0625rem;
+  }
+
+  .chapters[data-reel="true"] .built {
+    font-size: 1rem;
+  }
+
+  .chapters[data-reel="true"] .facts {
+    margin-top: 16px;
+    gap: 6px;
+  }
+
+  .chapters[data-reel="true"] .link,
+  .chapters[data-reel="true"] .note {
+    margin-top: 18px;
+  }
+}
+
 @media (max-width: 900px) {
   .top {
     grid-template-columns: minmax(0, 1fr);
