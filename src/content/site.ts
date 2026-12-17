@@ -48,7 +48,7 @@ export const projects: Project[] = [
     status: "In client production since Nov 2026",
     summary:
       "Clubs plan weekly schedules, assign coaches by availability, skills and certifications, and track hours and costs in real time.",
-    built: "Sole developer of the club app at app.tikliq.fr: the weekly planning dashboard, assignment checks on availability, skills and certifications, and the hour counters behind them.",
+    built: "Sole developer of app.tikliq.fr, from schema to screen: Postgres with row-level security per club, the assignment rules on availability, skills and certifications, and live hour counters.",
     stack: ["Next.js", "TypeScript", "Supabase", "Brevo"],
     link: { href: "https://tikliq.fr", label: "tikliq.fr" },
     media: { kind: "browser", src: "/previews/plick.jpg" },
@@ -62,7 +62,7 @@ export const projects: Project[] = [
     status: "In production since Sep 2026",
     summary:
       "Points, tiers, vouchers, transfers and receipt QR earning for Sushiro's restaurants in Indonesia.",
-    built: "Built the Go API with a locked point ledger, the Laravel admin CMS and the Mailjet CRM sync.",
+    built: "Built the Go API around a locked point ledger, so earning, PIN-gated transfers and redemptions never double-spend, plus the Laravel admin CMS and the Mailjet CRM sync.",
     stack: ["Go", "Gin", "sqlc", "Redis", "Laravel 12", "Mailjet"],
     link: { href: "https://sushiropoints.co.id", label: "sushiropoints.co.id" },
     media: { kind: "phones", srcs: ["/previews/sushiro-1.jpg", "/previews/sushiro-2.jpg", "/previews/sushiro-3.jpg"] },
@@ -76,7 +76,7 @@ export const projects: Project[] = [
     status: "Live since Jun 2026",
     summary:
       "China-to-Indonesia cargo, moved off a legacy PHP system: a public site with shipment tracking, a shipping cost calculator and exchange rates, and dashboards for customers, admins, warehouse staff and drivers.",
-    built: "Led it end to end, landing page included, from requirements to go-live with the old database migrated over. Warehouse and drivers update shipments by scanning barcodes, and drivers close each delivery with a photo.",
+    built: "Led it end to end, landing page included: the data model, access for five roles, barcode scanning for warehouse and drivers, and the migration of the old PHP database at go-live.",
     stack: ["Next.js", "Supabase", "PostgreSQL", "Google Maps"],
     link: { href: "https://www.streamlinecargo.id", label: "streamlinecargo.id" },
     media: { kind: "browser", src: "/previews/streamline.jpg" },
@@ -90,7 +90,7 @@ export const projects: Project[] = [
     status: "In production",
     summary:
       "Ticketing for Greenland, a white-label AiYO community app: a booking microsite embedded in the app, paid through AiYO's payment gateway.",
-    built: "Built the microsite and the admin back office: events, quotas, ticket codes, payment methods, sales reports with CSV export and staff roles.",
+    built: "Built the microsite, the API and the admin back office: events, quotas, ticket codes, payments, sales reports with CSV export and staff roles.",
     stack: ["React 19", "Hono", "Bun", "Prisma", "PostgreSQL"],
     media: { kind: "phones", srcs: ["/previews/greenland-1.jpg", "/previews/greenland-2.jpg", "/previews/greenland-3.jpg"] },
   },
@@ -102,7 +102,7 @@ export const projects: Project[] = [
     kind: "Headless e-commerce with loyalty",
     summary:
       "A headless Shopify store with its own loyalty engine: online and in-store points through Jubelio POS webhooks, and member barcodes.",
-    built: "Led a three-person team through the build.",
+    built: "Led a three-person team from scope and estimates to release, and built the member barcodes and the in-store scanner.",
     stack: ["Shopify Hydrogen", "Jubelio POS", "Webhooks"],
     link: { href: "https://hicegaming.com", label: "hicegaming.com" },
     media: { kind: "browser", src: "/previews/hice.jpg" },
@@ -115,7 +115,7 @@ export const projects: Project[] = [
     kind: "Headless storefront for a bags and apparel brand",
     summary:
       "Bodypack Indonesia's online store for bags and apparel: collections, search, member accounts and a store finder, in English and Indonesian.",
-    built: "Primary developer and project owner. Built the headless storefront and added Braze for push notifications and customer analytics.",
+    built: "Main developer of the headless storefront, and integrated Braze for push notifications and customer analytics.",
     stack: ["Shopify Hydrogen", "Remix", "Tailwind CSS", "GSAP", "Braze"],
     link: { href: "https://www.bodypack.com", label: "bodypack.com" },
     media: { kind: "browser", src: "/previews/bodypack.jpg" },
@@ -126,9 +126,9 @@ export const projects: Project[] = [
     name: "Pocari Sweat",
     context: "Antikode",
     kind: "Brand website",
-    summary: "The Indonesian brand site for Otsuka's electrolyte drink, built around a signature 3D can that rolls through the page.",
-    built: "Primary developer at Antikode, including the Three.js can and the GSAP scroll sequences around it.",
-    stack: ["Next.js", "GSAP", "Three.js", "Matter.js"],
+    summary: "The brand site for Pocari Sweat Indonesia, built around scroll-driven animation.",
+    built: "Main frontend developer at Antikode, building the pages and their scroll sequences.",
+    stack: ["Next.js", "TypeScript", "GSAP", "Framer Motion"],
     link: { href: "https://www.pocarisweat.id", label: "pocarisweat.id" },
     media: { kind: "browser", src: "/previews/pocari.jpg" },
   },
