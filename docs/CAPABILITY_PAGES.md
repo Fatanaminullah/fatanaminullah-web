@@ -43,3 +43,15 @@ Fatan wants Izzy added to the work reel as a loyalty project. Facts from the vau
 
 ## Estimate (us)
 About 6 to 8 hours for all four pages with demos.
+
+## These pages are also the SEO plan (added 18 Dec 2026)
+Fatan wants people searching for a service to find him. A home page with a meta description cannot
+rank for service searches on its own; Google ranks pages whose content matches the query. So:
+- One page per service (the four above), each with its own title, description and plenty of real text:
+  what it does, features, process, timeline, proof projects.
+- Indonesian versions, since local clients search in Indonesian, e.g. "jasa pembuatan aplikasi loyalty",
+  "jasa pembuatan website toko online", "jasa pembuatan website company profile Jakarta".
+- Optional: one page per project (/work/sushiro ...) as case studies, more pages for Google to index.
+Outside the code (Fatan): Google Search Console (verify domain, submit sitemap.xml), Google Business
+Profile, link the site from LinkedIn and GitHub, a "built by" credit link in client site footers
+where clients allow it, and listings on freelance directories.

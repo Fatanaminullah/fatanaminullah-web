@@ -21,7 +21,7 @@ const siteUrl =
 
 const title = "Fatan Aminullah, Senior Fullstack Developer";
 const description =
-  "Senior fullstack developer with seven years of shipping web and mobile products end to end: loyalty platforms, B2B SaaS, e-commerce and logistics. Selected work, experience and CV.";
+  "Fullstack developer in Jakarta building loyalty programs, e-commerce stores, SaaS and company websites, from database and API to the app your customers use.";
 
 // Structured data so search engines read the page as one person's profile.
 const jsonLd = {
@@ -34,6 +34,24 @@ const jsonLd = {
   email: `mailto:${person.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Jakarta", addressCountry: "ID" },
   sameAs: person.links.map((l) => l.href),
+  knowsAbout: [
+    "Loyalty program development",
+    "E-commerce development",
+    "Shopify Hydrogen",
+    "SaaS development",
+    "Company profile websites",
+    "Logistics and shipment tracking systems",
+    "Next.js",
+    "Go",
+    "PostgreSQL",
+  ],
+  makesOffer: [
+    "Loyalty program app and back office",
+    "E-commerce store",
+    "E-commerce with a loyalty program",
+    "SaaS web application",
+    "Company profile website",
+  ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
 };
 
 export const metadata: Metadata = {
