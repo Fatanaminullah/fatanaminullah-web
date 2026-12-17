@@ -11,6 +11,7 @@ export default function Hero() {
   return (
     <section id="top" className={styles.hero} data-hero>
       <div className={`wrap ${styles.grid}`}>
+        <div className={styles.copy}>
         <p className={styles.role}>
           {person.role}, {person.city.split(",")[0]}
         </p>
@@ -23,6 +24,7 @@ export default function Hero() {
             <Chars text={last} offset={first.length} />
           </span>
         </h1>
+        </div>
 
         <div className={styles.frame} data-hero-frame>
           <div className={styles.media} data-hero-media>
