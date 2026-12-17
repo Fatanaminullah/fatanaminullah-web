@@ -1,89 +1,44 @@
-# Portfolio revamp plan (draft for Fatan's review)
+# Portfolio revamp plan (revision 2, after Fatan's feedback 17 Dec 2026)
 
-Branch: `feat/revamp` (from `origin/development`). Nothing here is implemented yet.
-Source of truth for content: `FATAN.HQ/Personal/career/CV/CV Fatan Aminullah.html`.
+Branch: `feat/revamp` (from `origin/development`). Local only, not pushed or deployed. Merge target decided later.
+Content source: `FATAN.HQ/Personal/career/CV/CV Fatan Aminullah.html`, the Greenland Society Club repo, and the vault's Bodypack handover. All copy lives in `src/content/site.ts`.
 
-## 1. Positioning
+## Direction
 
-**Fatan Aminullah, Senior Fullstack Developer, Jakarta.**
-One line under the name, taken from the CV summary:
-"7 years shipping web and mobile products end to end, from database schema and APIs to interfaces and production releases. Currently building for AiYO, Weaver and independent clients."
+An animated, scroll-driven site with a strong look, on a performance budget (mobile LCP under 2.5s, reduced-motion fallback). Readable and quick to scan for a recruiter: name, role, what he builds and how to reach him in the first screen; every project fact visible without clicking.
 
-Every claim on the page must be traceable to the CV. No metric appears unless Fatan can point to its source.
+Cut as gimmicks: Ask AI panel, terminal, theme tweaks panel, custom cursor, fake coordinates, paper grain and vignette, marquee, colophon, mono labels, invented metrics.
 
-## 2. What the review found (short)
+## Decisions in force (defaults until Fatan says otherwise)
 
-The current site is a template look (parchment + Fraunces italics + mono labels + coordinates + grain) with real names dropped in, and the facts are wrong:
-- Invented metrics: "LCP 3.8s to 1.1s", "bounce -34%", "Checkout conversion +18%", "99/100 Lighthouse a11y", "Awwwards Sites of the Day nomination", "40k+ stamps", "12-page relaunch in 6 weeks", "30+ projects / 4 devs" counters.
-- Stale facts: Antikode shown as current, "Available Q2 '26", title "Frontend · Engineering · Analysis", "six years", "A SYSTEM ANALYST" in the rotating subtitle.
-- Works section shows SVG icons, not the work; CTA prints a literal `&nearr;`.
-- Mobile: page is 760px wide at a 390px viewport (horizontal pan), no nav under 900px, contact pills hide the handles.
-- A11y: `cursor: none` on body, no focus styles, cards are clickable `<article>`s, dialog without role or focus trap, muted text at about 2.6:1 contrast, reduced motion ignored.
-- Dead weight: tweaks panel is unreachable, `three`, `@react-three/*`, `gsap`, `@gsap/react`, `framer-motion`, `lenis` are installed but never imported.
+- Work presented project first; no side-by-side dated timeline of AiYO and Weaver, and the word "fulltime" is not used.
+- Weaver named as an international client highlight: "Weaver, French product agency, remote with a French team"; shipped Plick (in client production) and built For'Expert. (For'Expert has no production environment, so it says "built", not "shipped to production".)
+- Text cards and public live links only; no screenshots of private back offices.
+- Availability line: "Open to selected projects".
+- One typeface: Schibsted Grotesk.
 
-## 3. Keep / cut / rebuild
+## Structure as built
 
-**Keep**
-- Next.js 16 app, CSS Modules, the token approach in `globals.css` (values will change).
-- Portrait `public/profile.png`.
-- The big-name hero idea (name at display size next to the portrait). It is the one part with presence.
-- Real client names and live URLs.
+1. Header: name, Work, Experience (hidden under 560px), Contact, CV download. Turns dark over dark sections; tucks away while reading down, returns on scroll up.
+2. Hero: big name, "Senior Fullstack Developer, Jakarta", CV summary line, current clients line, Email me and Download CV, availability, portrait.
+3. Selected work (dark section): Plick, Sushiro Loyalty, Streamline Cargo, Greenland Society Club, HICE Gaming, Bodypack, Pocari Sweat. Rumah Duka removed. Desktop has a sticky project index that marks the project in view and jumps on click.
+4. Who I build for: Weaver highlight, AiYO, Independent; Before: Antikode, Emporia Digital, Anabatic (with years); Tools in the CV's four groups.
+5. Contact (dark): big email link, LinkedIn, GitHub, CV PDF.
 
-**Cut**
-- Custom cursor, tweaks panel, paper grain, vignette, coordinate ring/ticks/meridian, "Fig. 01" caption.
-- Marquee ticker, colophon (stack/type/studio), "v2.0 Earth edition", "Crafted in Jakarta", all filler lines.
-- Mono uppercase section labels "(About) / 02", "FILE No.", barcode, "Shipped" stamp, kicker numbers.
-- Serif italic accent words, rotating shuffle subtitle.
-- Scroll reveals (`reveal-init.tsx`, `.reveal-*`).
-- Works folder/peek/dialog carousel and its keyboard hijack.
-- Every invented metric. Read.cv link.
-- Unused deps: `three`, `@react-three/fiber`, `@react-three/drei`, `gsap`, `@gsap/react`, `framer-motion`, `lenis`. JetBrains Mono, and Fraunces unless kept for the name only (see type).
+## Type, colour, motion
 
-**Rebuild**
-- Content as one typed data file (`src/content/*.ts`) taken from the CV, so copy lives in one place.
-- Nav, hero, selected work, experience, skills, contact.
-- Metadata: title "Fatan Aminullah, Senior Fullstack Developer", description from the CV summary; port the OG/Twitter image from `main` (eb86fce) and the CV PDF (`public/cv-fatan-aminullah.pdf`, bb0b842).
+- Schibsted Grotesk, weights 400 to 800, `display: optional` (protects LCP; on a slow first visit the fallback font stays for that page view).
+- Paper #f2f1ed / ink #121211, night #121211 / moon #edece8, one accent (#c2311a on light, #ff7158 on dark). All text pairs pass 4.5:1.
+- Motion thesis: the page changes room as you reach the work. Load: name lines rise from a mask, portrait unveils (CSS only, transform and clip-path, no opacity so LCP is not delayed). Scroll (GSAP ScrollTrigger, loaded lazily after hydration): hero exit parallax, work section opens from an inset rounded card to full bleed, each project draws its rule and lifts its header, index tracks the active project. Reduced motion: all scrubbed and entrance motion off, header no longer hides; state changes stay.
 
-## 4. Sections
+## Verified (production build, local)
 
-1. **Header** (sticky, visible on mobile): name left; Work, Experience, Contact, "CV (PDF)" right. Mobile: same links in one row or a simple menu, no hidden nav.
-2. **Hero**: portrait + name + "Senior Fullstack Developer, Jakarta" + the one-line summary + availability line (wording from Fatan) + two actions: Email me, Download CV.
-3. **Selected work** (6, real only, no Wings Marketing Tools):
-   - Plick (tikliq), Weaver: B2B SaaS for sports clubs, scheduling, coach assignment, hours and cost tracking. MVP to V3, in client production since Nov 2026. Next.js, Supabase.
-   - Sushiro Loyalty, independent: points, tiers, vouchers, receipt QR earning. Go API (Gin, sqlc, Redis, locked point ledger) + Laravel 12 admin. Live since Sep 2026. sushiropoints.co.id
-   - Streamline Cargo, independent: legacy PHP cargo system rebuilt in Next.js + Supabase, shipment tracking, barcode scanning. Live since Jun 2026. streamlinecargo.id
-   - Rumah Duka Boen Tek Bio, AiYO: funeral home operations in daily use; vendor rotation with row locking, moved to an Express API with 258 tests. React, Supabase.
-   - HICE Gaming, independent: headless Shopify Hydrogen store with custom loyalty engine via Jubelio POS webhooks, led a 3-person team. hicegaming.com
-   - Pocari Sweat, Antikode: brand site with heavy scroll animation and physics. Next.js, GSAP, Three.js, Matter.js.
-   Each card: name, client/context, one line of what Fatan built, stack, year, live link when public, and a real screenshot (we capture public sites; back-office products need a sanitised screenshot or a text-only card). All facts visible without clicking.
-   Alternates if any are off-limits: SoulMed, Greenland Society Club, Kaptrain, DCMS (Sunpride), BISMA 2.0, Cinema XXI, Peruri, Bodypack.
-4. **Experience**: AiYO (Aug 2026 to now), Weaver (Jun 2026 to now), Independent (2020 to now), Antikode (Senior Frontend Jul 2024 to May 2026; Frontend Aug 2021 to Jul 2024), earlier roles (Emporia Digital, Anabatic) condensed to one line each. Two or three CV bullets per role, no more.
-5. **Skills**: the four CV groups (frontend and mobile, backend and data, infra and integrations, practices) as plain lists.
-6. **Contact**: email (fatan.aminullah.j@gmail.com), LinkedIn `in/fatan-aminullah` (the current link on development is wrong), GitHub, CV PDF. Footer: name and year only.
+- Lighthouse mobile (simulated throttling): performance 97 to 98, LCP 2.4 to 2.5s, TBT 50 to 90ms, CLS 0. Devtools-throttled run: LCP 1.6s. Accessibility, best practices and SEO 100 (first run).
+- No horizontal overflow at 390px; no console errors; impeccable detector clean; eslint clean.
 
-No About section of its own: the summary in the hero does that job.
+## Still open
 
-## 5. Type, colour, motion
-
-- **Type**: one sans family for everything (for example Schibsted Grotesk or Hanken Grotesk, self-hosted via `next/font`), two weights. Name set large and tight; body 17 to 18px; labels in normal case, not mono caps. Tabular figures for dates. Minimum 14px for any text.
-- **Colour**: neutral off-white (not cream) and near-black ink, one accent used only for links and focus rings. All text at least 4.5:1. Dark mode from `prefers-color-scheme` only, no switcher.
-- **Motion**: none on scroll. 150 to 200ms hover and focus transitions on links and cards; nothing else. Respect `prefers-reduced-motion`.
-- **Layout**: one content column with a wider grid for the work cards; no horizontal overflow at 360px; real `:focus-visible` styles; semantic headings h1 then h2 then h3.
-
-## 6. Time estimate
-
-Real (us), elapsed:
-- Content file from CV + metadata/OG/CV PDF port: 30 min
-- New tokens, type, header, hero: 60 to 90 min
-- Selected work incl. capturing screenshots of public sites: 60 to 90 min
-- Experience, skills, contact, footer: 45 min
-- Remove deps and dead code, a11y and mobile pass, one browser screenshot round, build: 45 to 60 min
-- **Total: about 4 to 5.5 hours**, plus waiting time on the open questions below and on any screenshots of private back offices.
-
-## 7. Open questions for Fatan
-
-1. **Weaver on a public page**: the CV lists Weaver, but the job-hunt cover story says "fulltime freelancer since May 2026" and not to mention Weaver to recruiters. Show Weaver by name, describe it as "French SaaS product agency", or leave it off?
-2. **Client names and screenshots**: OK to name and show Plick (tikliq), Boen Tek Bio, Sushiro, Streamline Cargo, HICE? Any under NDA? For back offices, sanitised screenshots or text-only cards?
-3. **Availability line**: what should it say (open to roles, freelance projects, both, from when)?
-4. **Sans family**: pick one, or should I propose two options rendered side by side?
-5. **Release**: once approved and built, merge `feat/revamp` into `main` (replacing the coming-soon page) or into `development` first?
+- Merge target (`main` replaces the coming-soon page, or `development` first).
+- Year labels on projects were left out where the CV has no year (HICE, Bodypack, Pocari).
+- The CV PDF in `public/` is the 15 Dec 2026 vault version and includes his phone number.
+- OG image is generated (`src/app/opengraph-image.tsx`); the old "Coming soon" OG image was not carried over.

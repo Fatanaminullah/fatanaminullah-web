@@ -1,44 +1,44 @@
-import type { Metadata } from "next";
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const grotesk = Schibsted_Grotesk({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-  style: ["normal", "italic"],
-  axes: ["opsz"],
+  variable: "--font-sans",
+  display: "optional",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || "https://fatanaminullah.com";
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  weight: ["400", "500"],
-  display: "swap",
-});
+const title = "Fatan Aminullah, Senior Fullstack Developer in Jakarta";
+const description =
+  "Fatan Aminullah is a senior fullstack developer in Jakarta with seven years of shipping web and mobile products end to end: loyalty platforms, SaaS, e-commerce and logistics systems.";
 
 export const metadata: Metadata = {
-  title: "Fatan Aminullah — Frontend · Engineering · Analysis",
-  description:
-    "Portfolio of Fatan Aminullah — frontend development, software engineering, full-stack delivery, and systems analysis from Jakarta.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    siteName: "Fatan Aminullah",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title, description },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f2f1ed",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="en" className={grotesk.variable}>
       <body>{children}</body>
     </html>
   );

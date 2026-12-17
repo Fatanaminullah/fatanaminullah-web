@@ -1,35 +1,24 @@
-"use client";
-
-import dynamic from "next/dynamic";
-import Nav from "@/components/nav";
+import Header from "@/components/header";
 import Hero from "@/components/hero";
-import About from "@/components/about";
-import Marquee from "@/components/marquee";
-import Works from "@/components/works";
+import Work from "@/components/work";
 import Experience from "@/components/experience";
 import Contact from "@/components/contact";
-
-const CustomCursor = dynamic(() => import("@/components/custom-cursor"), { ssr: false });
-const Tweaks = dynamic(() => import("@/components/tweaks"), { ssr: false });
-const RevealInit = dynamic(() => import("@/components/reveal-init"), { ssr: false });
+import Motion from "@/components/motion";
 
 export default function Home() {
   return (
     <>
-      <div className="paper" />
-      <div className="vignette" />
-      <CustomCursor />
-      <Nav />
+      <a href="#work" className="skip">
+        Skip to work
+      </a>
+      <Header />
       <main>
         <Hero />
-        <About />
-        <Marquee />
-        <Works />
+        <Work />
         <Experience />
-        <Contact />
       </main>
-      <Tweaks />
-      <RevealInit />
+      <Contact />
+      <Motion />
     </>
   );
 }
