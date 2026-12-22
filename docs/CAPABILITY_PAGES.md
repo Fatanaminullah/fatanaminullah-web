@@ -5,11 +5,16 @@ Status: built 20 to 22 Dec 2026 on `feat/capability-pages`, PR to main for a pre
 ## Built (20 Dec 2026)
 - Home: "What I build" section between Work and Experience (`components/services.tsx`), on the sand band.
 - Pages: `/build/loyalty`, `/build/ecommerce`, `/build/ecommerce-loyalty`, `/build/company-profile`,
-  `/build/team-workflow` (added 22 Dec)
+  `/build/anything` ("Anything else?", the whatever-you-need service, always last; replaced /build/team-workflow on 22 Dec)
   (`app/build/[slug]`), each with its own title, description, canonical, share image, Service and FAQ
   structured data, and an entry in sitemap.xml.
-- Demos in `components/demos/` with made-up brands (Rindang Coffee, Kala Goods, Mantra Hobby, Tirta Freight,
-  Rangka Furniture).
+- Demos in `components/demos/` with made-up brands (Rindang Coffee, Kala Goods, Mantra Hobby, Teras Lembah,
+  and for Anything else?: Rangka Furniture, Studio Gerak, Kala Goods, Rindang Coffee). Real stock photos in
+  `public/demos/`, sources and licences in `docs/ASSETS.md`.
+- `components/demos/stage.tsx` wraps every demo: on phones it fits the demo to the visible height, opens
+  the step guide as a sheet and offers full screen.
+- The whatever-you-need service is "Anything else?" (Fatan, 22 Dec), h1 "Tell me what you need. I'll build it."
+  It stays last in `capabilities`. Name and slug live in one place: `CUSTOM_SERVICE` in `content/build/en.ts`.
 - Each page opens with the visitor's problem (`problem`, the h1), then the answer (`promise`).
 - Copy lives in `content/build/en.ts`. To add Indonesian: write `content/build/id.ts` with the same exports,
   add "id" to `locales` and to `dictionaries` in `content/build/index.ts`, then add an `/id` route.

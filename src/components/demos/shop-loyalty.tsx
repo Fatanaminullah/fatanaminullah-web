@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ProductArt, type ArtShape } from "./art";
+import { ProductPhoto } from "./photo";
 import { Browser, FakeBarcode, Phone, Tablet, pts, rupiah } from "./frames";
 import { Check, Icon, Spinner, useCountUp, useLater } from "./kit";
 import styles from "./shop-loyalty.module.css";
@@ -13,16 +13,16 @@ const EARN_PER = 1000;
 const POINT_VALUE = 10;
 const MAX_SHARE = 0.3;
 
-const CART: { id: string; name: string; note: string; price: number; tone: string; shape: ArtShape }[] = [
-  { id: "box", name: "Booster box", note: "36 packs, English", price: 850000, tone: "#3b4a8c", shape: "box" },
-  { id: "sleeves", name: "Card sleeves", note: "100 pcs, matte", price: 120000, tone: "#b4472c", shape: "sleeves" },
+const CART: { id: string; name: string; note: string; price: number; photo: string }[] = [
+  { id: "strategy", name: "Strategy board game", note: "2 to 4 players, 60 min", price: 850000, photo: "mantra-boardgame" },
+  { id: "dice", name: "Dice set", note: "7 pieces, resin", price: 120000, photo: "mantra-dice" },
 ];
 
-const STORE_ITEMS: { id: string; name: string; price: number; tone: string; shape: ArtShape }[] = [
-  { id: "deck", name: "Starter deck", price: 180000, tone: "#2f6b5a", shape: "deck" },
-  { id: "mat", name: "Playmat", price: 260000, tone: "#5a4a8c", shape: "mat" },
-  { id: "binder", name: "Binder 9-pocket", price: 340000, tone: "#24305e", shape: "binder" },
-  { id: "pack", name: "Booster pack", price: 45000, tone: "#c2412b", shape: "box" },
+const STORE_ITEMS: { id: string; name: string; price: number; photo: string }[] = [
+  { id: "cardgame", name: "Card game", price: 180000, photo: "mantra-deck" },
+  { id: "party", name: "Party card game", price: 260000, photo: "mantra-fan" },
+  { id: "family", name: "Family board game", price: 340000, photo: "mantra-boardgame" },
+  { id: "d6", name: "Wooden dice, 12", price: 45000, photo: "mantra-falling" },
 ];
 
 type Channel = "Web" | "Store" | "Bonus";
@@ -68,8 +68,14 @@ export default function ShopLoyaltyDemo() {
 
   useEffect(() => () => window.clearTimeout(noteTimer.current), []);
 
+  // On a phone the three screens are tabs; a dot tells the visitor the
+  // member's phone just got something.
+  const [pane, setPane] = useState<"web" | "phone" | "pos">("web");
+  const [phoneNew, setPhoneNew] = useState(false);
+
   const notify = (title: string, body: string) => {
     window.clearTimeout(noteTimer.current);
+    setPhoneNew(true);
     setNote({ id: nextId(), title, body });
     noteTimer.current = window.setTimeout(() => setNote(null), 3600);
   };
@@ -169,7 +175,30 @@ export default function ShopLoyaltyDemo() {
   const queued = sales.filter((s) => s.state === "queued").length;
 
   return (
-    <div className={styles.demo}>
+    <div className={styles.demo} data-pane={pane}>
+      <div className={styles.panes} role="tablist" aria-label="Screens">
+        {(
+          [
+            ["web", "Website"],
+            ["phone", "Member app"],
+            ["pos", "Store POS"],
+          ] as const
+        ).map(([k, l]) => (
+          <button
+            key={k}
+            type="button"
+            role="tab"
+            aria-selected={pane === k}
+            onClick={() => {
+              setPane(k);
+              if (k === "phone") setPhoneNew(false);
+            }}
+          >
+            {l}
+            {k === "phone" && phoneNew && pane !== "phone" && <i className={styles.paneDot} aria-label="New notification" />}
+          </button>
+        ))}
+      </div>
       <div className={styles.web}>
         <Browser url="mantrahobby.example/checkout" tab="Checkout, Mantra Hobby" label="Online checkout demo">
           <div className={styles.site}>
@@ -186,7 +215,7 @@ export default function ShopLoyaltyDemo() {
                   <ul className={styles.items}>
                     {CART.map((c) => (
                       <li key={c.id}>
-                        <ProductArt shape={c.shape} tone={c.tone} className={styles.thumb} bg="#eef0f6" />
+                        <ProductPhoto name={c.photo} className={styles.thumb} sizes="60px" />
                         <span className={styles.itemText}>
                           {c.name}
                           <small>{c.note}</small>
@@ -354,7 +383,7 @@ export default function ShopLoyaltyDemo() {
                     }}
                     disabled={posStep === "charging" || posStep === "scanning"}
                   >
-                    <ProductArt shape={it.shape} tone={it.tone} className={styles.posArt} bg="#eef0f6" fit="meet" />
+                    <ProductPhoto name={it.photo} className={styles.posArt} sizes="(max-width: 720px) 45vw, 160px" />
                     <span>{it.name}</span>
                     <small>{rupiah(it.price)}</small>
                   </button>
@@ -462,7 +491,7 @@ export default function ShopLoyaltyDemo() {
         </Tablet>
       </div>
 
-      <aside className={styles.side} aria-label="How to try it">
+      <aside className={styles.side} aria-label="How to try it" data-demo-side>
         <p className={styles.sideTitle}>Try the main path</p>
         <ol className={styles.steps}>
           <Step done={done.web} n={1} text="Slide to use points online and pay. Watch the phone." />

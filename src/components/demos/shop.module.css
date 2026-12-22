@@ -1225,6 +1225,12 @@
   }
 }
 
+@media (max-width: 720px) {
+  .store {
+    height: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .listView,
   .pdp,

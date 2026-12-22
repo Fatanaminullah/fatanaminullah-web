@@ -155,40 +155,21 @@
 
 .welcomeArt {
   position: absolute;
-  inset: 70px 0 auto;
-  height: 46%;
+  inset: 0 0 auto;
+  z-index: 0;
+  height: 62%;
 }
 
-.welcomeArt span {
+.welcome > :not(.welcomeArt) {
+  position: relative;
+  z-index: 1;
+}
+
+.welcomeArt::after {
+  content: "";
   position: absolute;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #4a7a68, #23443a 70%);
-  animation: float 6s ease-in-out infinite;
-}
-
-.welcomeArt span:nth-child(1) {
-  width: 46%;
-  aspect-ratio: 1;
-  left: 8%;
-  top: 14%;
-}
-
-.welcomeArt span:nth-child(2) {
-  width: 30%;
-  aspect-ratio: 1;
-  right: 10%;
-  top: 4%;
-  background: radial-gradient(circle at 35% 30%, #e2c98f, #a9853f 75%);
-  animation-delay: -2s;
-}
-
-.welcomeArt span:nth-child(3) {
-  width: 22%;
-  aspect-ratio: 1;
-  right: 22%;
-  top: 56%;
-  background: radial-gradient(circle at 35% 30%, #f6f2eb, #c9c0b0 80%);
-  animation-delay: -4s;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(23 48 42 / 0.15), rgb(23 48 42 / 0) 40%, var(--brand-deep) 98%);
 }
 
 @keyframes float {
@@ -633,70 +614,11 @@
 }
 
 .strip .art {
-  width: 100%;
-  height: 74px;
-}
-
-.stripName {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.stripCost {
-  color: var(--brand);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.promo {
-  margin-top: 16px;
-  padding: 14px 16px;
-  border-radius: 16px;
-  background: var(--brand-2);
-  color: var(--brand-deep);
-  font-size: 13px;
-}
-
-.promoTitle {
-  font-size: 15px;
-  font-weight: 700;
-}
-
-/* Reward art, drawn in CSS so the demo needs no stock pictures. */
-.art {
+  position: relative;
   display: block;
+  overflow: clip;
   border-radius: 12px;
   background: #ece4d6;
-}
-
-.art[data-art="cup"] {
-  background:
-    linear-gradient(#f6f2eb 0 0) 50% 42% / 34% 8% no-repeat,
-    radial-gradient(60% 50% at 50% 100%, #b98a5e 0 60%, transparent 61%) 50% 58% / 40% 40% no-repeat,
-    linear-gradient(#23443a 0 0) 50% 70% / 30% 42% no-repeat,
-    #e9dfcf;
-}
-
-.art[data-art="pastry"] {
-  background:
-    radial-gradient(ellipse 42% 26% at 50% 58%, #c98a3e 0 70%, #e8b56a 71% 85%, transparent 86%),
-    radial-gradient(ellipse 30% 14% at 50% 52%, rgb(255 255 255 / 0.35) 0 50%, transparent 51%),
-    #f1e3cb;
-}
-
-.art[data-art="iced"] {
-  background:
-    linear-gradient(to bottom, transparent 0 30%, #c79a6b 30% 55%, #6b4426 55% 86%, transparent 86%) 50% 50% / 30% 80% no-repeat,
-    linear-gradient(#f6f2eb 0 0) 50% 16% / 36% 6% no-repeat,
-    #dfe6e0;
-}
-
-.art[data-art="beans"] {
-  background:
-    linear-gradient(var(--brass) 0 0) 50% 52% / 30% 8% no-repeat,
-    linear-gradient(#23443a 0 0) 50% 56% / 40% 64% no-repeat,
-    #e8e1d2;
 }
 
 /* ----- pages */
@@ -1538,8 +1460,14 @@
   }
 }
 
+@media (max-width: 720px) {
+  .demo {
+    display: block;
+    height: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .welcomeArt span,
   .scanLine,
   .live i,
   .dots[data-error],

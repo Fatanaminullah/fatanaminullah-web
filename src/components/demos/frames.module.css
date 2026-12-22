@@ -260,3 +260,65 @@
     border-radius: 13px;
   }
 }
+
+/* ----- phones: no fake hardware, the screen fills the demo stage */
+@media (max-width: 720px) {
+  .phone {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    padding: 0;
+    border-radius: 22px;
+    background: none;
+    box-shadow:
+      0 0 0 1px rgb(42 22 14 / 0.1),
+      0 30px 60px -40px rgb(42 22 14 / 0.5);
+  }
+
+  .button,
+  .island,
+  .home,
+  .status {
+    display: none;
+  }
+
+  .screen {
+    border-radius: 22px;
+  }
+
+  /* Screens leave room for a status bar that is not drawn here. */
+  .content {
+    top: -36px;
+  }
+
+  .browser {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 16px;
+  }
+
+  .chrome {
+    display: none;
+  }
+
+  .viewport {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .tablet {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border-radius: 16px;
+    background: none;
+    box-shadow: 0 0 0 1px rgb(42 22 14 / 0.1);
+  }
+
+  .tabletScreen {
+    flex: 1;
+    min-height: 0;
+    border-radius: 16px;
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ProductArt, type ArtShape } from "./art";
+import { ProductPhoto } from "./photo";
 import { Browser, FakeQr, rupiah } from "./frames";
 import { Check, Icon, Skeleton, Spinner, Toast, hhmmss, useCountdown, useLater, useToast } from "./kit";
 import styles from "./shop.module.css";
@@ -16,7 +16,7 @@ type Product = {
   price: number;
   was?: number;
   cat: Category;
-  shape: ArtShape;
+  photo: string;
   rating: number;
   reviews: number;
   blurb: string;
@@ -31,12 +31,12 @@ const PRODUCTS: Product[] = [
     name: "Daypack 18L",
     price: 649000,
     cat: "Bags",
-    shape: "pack",
+    photo: "kala-pack",
     rating: 4.9,
     reviews: 212,
     blurb: "Waterproof canvas, a padded 14-inch laptop sleeve and a hidden back pocket for your phone.",
     variants: [
-      { name: "Forest", tone: "#3f5a4c", stock: 4 },
+      { name: "Chalk", tone: "#e4e4df", stock: 4 },
       { name: "Charcoal", tone: "#3b3d40", stock: 0 },
       { name: "Sand", tone: "#c9b48f", stock: 9 },
     ],
@@ -46,7 +46,7 @@ const PRODUCTS: Product[] = [
     name: "Market tote",
     price: 289000,
     cat: "Bags",
-    shape: "tote",
+    photo: "kala-tote",
     rating: 4.8,
     reviews: 126,
     blurb: "Heavy cotton canvas that carries a week of groceries, with an inside zip pocket.",
@@ -61,13 +61,13 @@ const PRODUCTS: Product[] = [
     price: 359000,
     was: 429000,
     cat: "Bags",
-    shape: "sling",
+    photo: "kala-sling",
     rating: 4.7,
     reviews: 88,
     blurb: "Sits across the chest for the KRL and the motorbike, with a key clip inside.",
     variants: [
-      { name: "Rust", tone: "#8a4b36", stock: 0 },
       { name: "Black", tone: "#2b2a28", stock: 6 },
+      { name: "Rust", tone: "#8a4b36", stock: 0 },
     ],
   },
   {
@@ -75,7 +75,7 @@ const PRODUCTS: Product[] = [
     name: "Heavyweight tee",
     price: 189000,
     cat: "Apparel",
-    shape: "tee",
+    photo: "kala-tee",
     rating: 4.8,
     reviews: 341,
     blurb: "240 gsm combed cotton, boxy fit, made in Bandung. Holds its shape after many washes.",
@@ -91,12 +91,12 @@ const PRODUCTS: Product[] = [
     name: "Linen overshirt",
     price: 459000,
     cat: "Apparel",
-    shape: "shirt",
+    photo: "kala-shirt",
     rating: 4.6,
     reviews: 54,
     blurb: "Light linen blend for Jakarta heat, worn open over a tee or buttoned up.",
     variants: [
-      { name: "Slate", tone: "#6b6f7a", stock: 7 },
+      { name: "White", tone: "#f1efe9", stock: 7 },
       { name: "Olive", tone: "#6f7150", stock: 2 },
     ],
     sizes: ["S", "M", "L", "XL"],
@@ -106,7 +106,7 @@ const PRODUCTS: Product[] = [
     name: "Six-panel cap",
     price: 159000,
     cat: "Accessories",
-    shape: "cap",
+    photo: "kala-cap",
     rating: 4.7,
     reviews: 97,
     blurb: "Washed cotton twill with a brass buckle at the back.",
@@ -120,12 +120,12 @@ const PRODUCTS: Product[] = [
     name: "Tech pouch",
     price: 139000,
     cat: "Accessories",
-    shape: "pouch",
+    photo: "kala-pouch",
     rating: 4.9,
     reviews: 63,
     blurb: "Chargers, cables and a power bank in one place. Fits inside the daypack.",
     variants: [
-      { name: "Clay", tone: "#b7643c", stock: 9 },
+      { name: "Espresso", tone: "#4a3530", stock: 9 },
       { name: "Black", tone: "#2b2a28", stock: 14 },
     ],
     isNew: true,
@@ -135,7 +135,7 @@ const PRODUCTS: Product[] = [
     name: "Steel bottle 600 ml",
     price: 219000,
     cat: "Accessories",
-    shape: "bottle",
+    photo: "kala-bottle",
     rating: 4.8,
     reviews: 150,
     blurb: "Keeps es teh cold for 24 hours. Fits the daypack side pocket.",
@@ -378,7 +378,7 @@ export default function ShopDemo() {
                       <li key={p.id} className={styles.card} style={{ animationDelay: `${i * 40}ms` }}>
                         <button type="button" className={styles.cardBtn} onClick={() => openProduct(p)}>
                           <span className={styles.imgWrap}>
-                            <ProductArt shape={p.shape} tone={p.variants[0].tone} className={styles.img} />
+                            <ProductPhoto name={p.photo} className={styles.img} sizes="(max-width: 720px) 45vw, 220px" />
                             {p.isNew && <span className={styles.flag}>New</span>}
                             {p.was && <span className={styles.flag} data-tone="sale">Sale</span>}
                             {!soldOut && low && <span className={styles.flag} data-tone="low">Almost gone</span>}
@@ -412,7 +412,7 @@ export default function ShopDemo() {
               </button>
               <div className={styles.pdpGrid}>
                 <div className={styles.gallery}>
-                  <ProductArt key={variant} shape={product.shape} tone={product.variants.find((v) => v.name === variant)?.tone ?? "#999"} className={styles.hero} />
+                  <ProductPhoto name={product.photo} className={styles.hero} sizes="(max-width: 720px) 90vw, 420px" />
                 </div>
                 <div className={styles.buy}>
                   <p className={styles.crumb}>{product.cat}</p>
@@ -568,7 +568,7 @@ export default function ShopDemo() {
                     {rich.map((l) => (
                       <li key={l.key}>
                         <span className={styles.thumb}>
-                          <ProductArt shape={l.p.shape} tone={l.tone} className={styles.img} />
+                          <ProductPhoto name={l.p.photo} className={styles.img} sizes="80px" />
                           <b>{l.qty}</b>
                         </span>
                         <span className={styles.lineText}>
@@ -762,7 +762,7 @@ export default function ShopDemo() {
                     {rich.map((l) => (
                       <li key={l.key}>
                         <span className={styles.thumb}>
-                          <ProductArt shape={l.p.shape} tone={l.tone} className={styles.img} />
+                          <ProductPhoto name={l.p.photo} className={styles.img} sizes="80px" />
                         </span>
                         <div className={styles.lineText}>
                           {l.p.name}

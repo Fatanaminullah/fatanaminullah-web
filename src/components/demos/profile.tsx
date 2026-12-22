@@ -1,392 +1,513 @@
 "use client";
 
-import { useState } from "react";
-import { Browser } from "./frames";
-import { Check, Icon, Spinner, Toast, useLater, useToast } from "./kit";
+import Image from "next/image";
+import { Archivo } from "next/font/google";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Browser, rupiah } from "./frames";
+import { Spinner, useLater } from "./kit";
 import styles from "./profile.module.css";
 
-// Tirta Freight is made up, and so are its staff and enquiries.
+/* Teras Lembah, a made-up hillside retreat. A finished brand website in a
+   frame: an opening, scroll-driven chapters, page transitions and a booking
+   request. Photos: docs/ASSETS.md. */
 
-const LOOKS = [
-  { id: "clean", name: "Clean" },
-  { id: "night", name: "Night" },
-  { id: "warm", name: "Warm" },
-] as const;
+const brand = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap" });
 
-const MEDIA = [
-  { id: "harbour", name: "tanjung-priok.jpg", size: "1.8 MB" },
-  { id: "warehouse", name: "gudang-cakung.jpg", size: "2.1 MB" },
-  { id: "team", name: "tim-ops.jpg", size: "1.4 MB" },
-] as const;
+type Page = "home" | "stay" | "room" | "book";
+type Go = (p: Page, room?: string) => void;
 
-const ROUTES = ["Guangzhou to Jakarta", "Shenzhen to Surabaya", "Yiwu to Jakarta"];
+type Room = { id: string; name: string; photo: string; size: string; bed: string; view: string; price: number; text: string };
 
-type Scene = (typeof MEDIA)[number]["id"] | "upload";
-type Look = (typeof LOOKS)[number]["id"];
-type Enquiry = { id: number; name: string; phone: string; route: string; cbm: string; time: string; read?: boolean };
+const ROOMS: Room[] = [
+  {
+    id: "terrace",
+    name: "Terrace room",
+    photo: "lembah-room",
+    size: "32 m²",
+    bed: "King bed",
+    view: "Tea rows",
+    price: 1850000,
+    text: "Linen, teak and a wide window onto the tea rows. The terrace catches the first sun and the last of the mist.",
+  },
+  {
+    id: "suite",
+    name: "Valley suite",
+    photo: "lembah-bath",
+    size: "54 m²",
+    bed: "King bed",
+    view: "The valley",
+    price: 3200000,
+    text: "A stone bath at the window, filled for you at dusk. You see the whole valley from the bed.",
+  },
+  {
+    id: "pavilion",
+    name: "Pool pavilion",
+    photo: "lembah-pavilion",
+    size: "80 m²",
+    bed: "King bed and a daybed",
+    view: "Pool and garden",
+    price: 4600000,
+    text: "A pavilion of its own at the end of the garden path, with steps down to the pool.",
+  },
+];
+
+const CHAPTERS = [
+  { time: "06.00", title: "Breakfast from the garden", text: "Eggs from the village, fruit from the slope, coffee grown two hills over.", photo: "lembah-breakfast" },
+  { time: "14.00", title: "The pool faces the slope", text: "Warm water, cool air, and nothing to look at but green.", photo: "lembah-pool" },
+  { time: "19.00", title: "A stone bath after dark", text: "We fill it before you come back from dinner.", photo: "lembah-bath" },
+];
+
+const STATEMENT =
+  "Twelve rooms on an old tea estate, 1,400 metres up. No traffic and no televisions. Only the valley, and whatever the weather brings.";
+
+const DATES = ["Fri 9 to Sun 11 Jan", "Fri 16 to Sun 18 Jan", "Fri 23 to Sun 25 Jan"];
+
+const isReduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function Pic({ name, sizes, className, alt = "", style }: { name: string; sizes: string; className?: string; alt?: string; style?: CSSProperties }) {
+  return (
+    <span className={`${styles.pic} ${className ?? ""}`} style={style}>
+      <Image src={`/demos/${name}.jpg`} alt={alt} fill sizes={sizes} draggable={false} />
+    </span>
+  );
+}
 
 export default function ProfileDemo() {
+  const [page, setPage] = useState<Page>("home");
+  const [roomId, setRoomId] = useState("terrace");
+  const [wipe, setWipe] = useState<"in" | "out" | null>(null);
+  const [intro, setIntro] = useState<"wait" | "play" | "done">("wait");
+  const [run, setRun] = useState(0);
+  const scroller = useRef<HTMLDivElement>(null);
   const later = useLater();
-  const { toast, show } = useToast(3200);
 
-  const [tab, setTab] = useState<"page" | "inbox">("page");
-  const [headline, setHeadline] = useState("Cargo from China to your door in Indonesia");
-  const [intro, setIntro] = useState("Sea and air freight with customs handled, tracked from our warehouse in Guangzhou to delivery in Jakarta.");
-  const [scene, setScene] = useState<Scene>("harbour");
-  const [look, setLook] = useState<Look>("clean");
-  const [save, setSave] = useState<"saved" | "saving" | "dirty">("saved");
-  const [published, setPublished] = useState(true);
-  const [publishing, setPublishing] = useState(false);
-  const [upload, setUpload] = useState<number | null>(null);
-  const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
+  const playIntro = useCallback(() => {
+    setRun((r) => r + 1);
+    setIntro("play");
+    later(() => setIntro("done"), isReduced() ? 300 : 2600);
+  }, [later]);
 
-  const [form, setForm] = useState({ name: "", phone: "", route: ROUTES[0], cbm: "" });
-  const [formErr, setFormErr] = useState<Record<string, string>>({});
-  const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [inbox, setInbox] = useState<Enquiry[]>([]);
+  // The opening plays the first time the site is on screen.
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        playIntro();
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [playIntro]);
 
-  const edit = (fn: () => void) => {
-    fn();
-    setPublished(false);
-    setSave("saving");
-    later(() => setSave((s) => (s === "saving" ? "dirty" : s)), 700);
-  };
+  // Scroll effects inside the site. Values go straight to CSS variables and
+  // data attributes, so scrolling never re-renders React.
+  useEffect(() => {
+    const sc = scroller.current;
+    if (!sc) return;
+    const still = isReduced();
+    const reveal = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && e.target.setAttribute("data-in", "")),
+      { root: sc, threshold: 0.15 },
+    );
+    sc.querySelectorAll("[data-reveal]").forEach((el) => reveal.observe(el));
 
-  const startUpload = () => {
-    setUpload(0);
-    const steps = [18, 41, 63, 84, 100];
-    steps.forEach((v, i) => later(() => setUpload(v), 260 * (i + 1)));
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const box = sc.getBoundingClientRect();
+      sc.toggleAttribute("data-solid", sc.scrollTop > 40);
+      sc.querySelectorAll<HTMLElement>("[data-scrub]").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (box.bottom - r.top) / (box.height + r.height)));
+        el.style.setProperty("--p", still ? "1" : p.toFixed(4));
+      });
+      sc.querySelectorAll<HTMLElement>("[data-pin]").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (box.top - r.top) / Math.max(1, r.height - box.height)));
+        el.style.setProperty("--p", p.toFixed(4));
+        el.setAttribute("data-chapter", String(Math.min(CHAPTERS.length - 1, Math.floor(p * CHAPTERS.length))));
+      });
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    sc.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      reveal.disconnect();
+      cancelAnimationFrame(frame);
+      sc.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [page, roomId]);
+
+  const go: Go = (next, room) => {
+    const swap = () => {
+      if (room) setRoomId(room);
+      setPage(next);
+      scroller.current?.scrollTo({ top: 0 });
+    };
+    if (isReduced()) {
+      swap();
+      return;
+    }
+    setWipe("in");
     later(() => {
-      setUpload(null);
-      edit(() => setScene("upload"));
-      show("kantor-kelapa-gading.jpg uploaded and resized for phones.", "good");
-    }, 260 * steps.length + 300);
+      swap();
+      setWipe("out");
+    }, 520);
+    later(() => setWipe(null), 1100);
   };
 
-  const publish = () => {
-    setPublishing(true);
-    later(() => {
-      setPublishing(false);
-      setPublished(true);
-      setSave("saved");
-      show("Published. The home page is live on tirtafreight.example.", "good");
-    }, 1400);
-  };
-
-  const submit = () => {
-    const err: Record<string, string> = {};
-    if (form.name.trim().length < 2) err.name = "Please enter your name";
-    const digits = form.phone.replace(/\D/g, "");
-    if (!/^(08|628)\d{7,11}$/.test(digits)) err.phone = "Enter a WhatsApp number, for example 0812 3456 7890";
-    setFormErr(err);
-    if (Object.keys(err).length) return;
-    setSending(true);
-    later(() => {
-      setSending(false);
-      setSent(true);
-      setInbox((l) => [{ id: Date.now(), ...form, cbm: form.cbm || "Not sure", time: "09.47" }, ...l]);
-    }, 1200);
-  };
-
-  const unread = inbox.filter((e) => !e.read).length;
+  const room = ROOMS.find((r) => r.id === roomId) ?? ROOMS[0];
+  const path = page === "home" ? "" : page === "room" ? `/stay/${room.id}` : `/${page}`;
 
   return (
-    <div className={styles.demo}>
-      <div className={styles.cms} aria-label="Content admin">
-        <aside className={styles.rail}>
-          <p className={styles.cmsLogo}>Tirta CMS</p>
-          <button type="button" aria-current={tab === "page"} onClick={() => setTab("page")}>
-            <Icon name="page" size={18} /> Pages
-          </button>
-          <button
-            type="button"
-            aria-current={tab === "inbox"}
-            onClick={() => {
-              setTab("inbox");
-              setInbox((l) => l.map((e) => ({ ...e, read: true })));
-            }}
-          >
-            <Icon name="inbox" size={18} /> Enquiries
-            {unread > 0 && <b className={styles.unread}>{unread}</b>}
-          </button>
-          <button type="button" disabled>
-            <Icon name="image" size={18} /> Media
-          </button>
-          <button type="button" disabled>
-            <Icon name="settings" size={18} /> Settings
-          </button>
-          <div className={styles.user}>
-            <span>DA</span>
-            <p>
-              Dewi Anggraini
-              <small>Marketing</small>
-            </p>
-          </div>
-        </aside>
+    <div className={`${styles.demo} ${brand.className}`}>
+      <Browser url={`teraslembah.example${path}`} tab="Teras Lembah, a hillside retreat in West Java" label="Brand website demo, Teras Lembah">
+        <div className={styles.frame}>
+          <div ref={scroller} className={styles.site} data-intro={intro} data-page={page} data-lenis-prevent="">
+            <header className={styles.nav}>
+              <button type="button" className={styles.mark} onClick={() => go("home")} aria-label="Teras Lembah, home">
+                <Logo />
+                <span>Teras Lembah</span>
+              </button>
+              <nav className={styles.links} aria-label="Site">
+                <button type="button" aria-current={page === "stay" || page === "room" ? "page" : undefined} onClick={() => go("stay")}>
+                  Stay
+                </button>
+                <button type="button" className={styles.navBook} aria-current={page === "book" ? "page" : undefined} onClick={() => go("book")}>
+                  Book
+                </button>
+              </nav>
+            </header>
 
-        <div className={styles.panel}>
-          {tab === "page" ? (
-            <div key="page" className={styles.view}>
-              <div className={styles.panelHead}>
-                <div>
-                  <p className={styles.crumb}>Pages /</p>
-                  <p className={styles.panelTitle}>Home</p>
-                </div>
-                <span className={styles.saveState} data-state={save} aria-live="polite">
-                  {save === "saving" ? (
-                    <>
-                      <Spinner size={12} /> Saving draft
-                    </>
-                  ) : published ? (
-                    <>
-                      <i data-live /> Live
-                    </>
-                  ) : (
-                    <>
-                      <i /> Draft saved, not published
-                    </>
-                  )}
+            <div className={styles.page} key={page + roomId}>
+              {page === "home" && <Home run={run} go={go} />}
+              {page === "stay" && <Stay go={go} />}
+              {page === "room" && <RoomPage room={room} go={go} />}
+              {page === "book" && <Book initial={room.id} go={go} />}
+              <Footer go={go} />
+            </div>
+
+            {intro !== "done" && page === "home" && (
+              <div className={styles.loader} key={`l${run}`} aria-hidden="true">
+                <span className={styles.loaderWord}>
+                  {"Teras Lembah".split("").map((ch, i) => (
+                    <span key={i} style={{ "--i": i } as CSSProperties}>
+                      {ch === " " ? "\u00a0" : ch}
+                    </span>
+                  ))}
                 </span>
               </div>
-
-              <label className={styles.field}>
-                <span>Headline</span>
-                <input value={headline} maxLength={70} onChange={(e) => edit(() => setHeadline(e.target.value))} />
-                <small>{headline.length} / 70</small>
-              </label>
-              <label className={styles.field}>
-                <span>Intro</span>
-                <textarea value={intro} rows={3} maxLength={180} onChange={(e) => edit(() => setIntro(e.target.value))} />
-                <small>{intro.length} / 180</small>
-              </label>
-
-              <fieldset className={styles.field}>
-                <legend>Hero photo</legend>
-                <div className={styles.media}>
-                  {MEDIA.map((m) => (
-                    <label key={m.id} className={styles.thumb}>
-                      <input type="radio" name="scene" checked={scene === m.id} onChange={() => edit(() => setScene(m.id))} className="visually-hidden" />
-                      <span className={styles.scene} data-scene={m.id} aria-hidden="true" />
-                      <span className={styles.fname}>{m.name}</span>
-                    </label>
-                  ))}
-                  {scene === "upload" && (
-                    <label className={styles.thumb}>
-                      <input type="radio" name="scene" checked readOnly className="visually-hidden" />
-                      <span className={styles.scene} data-scene="upload" aria-hidden="true" />
-                      <span className={styles.fname}>kantor-kelapa-gading.jpg</span>
-                    </label>
-                  )}
-                  {scene !== "upload" && (
-                    <button type="button" className={styles.uploadBox} onClick={startUpload} disabled={upload !== null}>
-                      {upload === null ? (
-                        <>
-                          <Icon name="upload" size={18} />
-                          Upload
-                        </>
-                      ) : (
-                        <>
-                          <span className={styles.progress}>
-                            <i style={{ transform: `scaleX(${upload / 100})` }} />
-                          </span>
-                          {upload}%
-                        </>
-                      )}
-                    </button>
-                  )}
-                </div>
-              </fieldset>
-
-              <fieldset className={styles.field}>
-                <legend>Look</legend>
-                <div className={styles.looks}>
-                  {LOOKS.map((l) => (
-                    <label key={l.id} className={styles.look}>
-                      <input type="radio" name="look" checked={look === l.id} onChange={() => edit(() => setLook(l.id))} className="visually-hidden" />
-                      <span className={styles.swatch} data-look={l.id} aria-hidden="true" />
-                      {l.name}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-
-              <button type="button" className={styles.publish} onClick={publish} disabled={published || publishing || save === "saving"}>
-                {publishing ? (
-                  <>
-                    <Spinner size={16} /> Publishing
-                  </>
-                ) : published ? (
-                  <>
-                    <Check size={16} /> Published
-                  </>
-                ) : (
-                  "Publish changes"
-                )}
-              </button>
-            </div>
-          ) : (
-            <div key="inbox" className={styles.view}>
-              <div className={styles.panelHead}>
-                <div>
-                  <p className={styles.crumb}>Enquiries /</p>
-                  <p className={styles.panelTitle}>Quote requests</p>
-                </div>
-              </div>
-              {inbox.length === 0 ? (
-                <div className={styles.empty}>
-                  <span>
-                    <Icon name="inbox" size={26} />
-                  </span>
-                  <p className={styles.emptyTitle}>No enquiries yet</p>
-                  <p>Fill in the quote form on the site preview. It arrives here and by email to sales.</p>
-                </div>
-              ) : (
-                <ul className={styles.inbox}>
-                  {inbox.map((e) => (
-                    <li key={e.id}>
-                      <div className={styles.inTop}>
-                        <b>{e.name}</b>
-                        <span>Today, {e.time}</span>
-                      </div>
-                      <p>
-                        {e.route} · {e.cbm} CBM
-                      </p>
-                      <p className={styles.inPhone}>{e.phone}</p>
-                      <div className={styles.inActions}>
-                        <span className={styles.waBtn}>Reply on WhatsApp</span>
-                        <span className={styles.newTag}>New</span>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
+            )}
+          </div>
+          <div className={styles.wipe} data-state={wipe ?? undefined} aria-hidden="true">
+            <Logo />
+          </div>
+          {intro === "done" && page === "home" && (
+            <button
+              type="button"
+              className={styles.replay}
+              onClick={() => {
+                scroller.current?.scrollTo({ top: 0 });
+                playIntro();
+              }}
+            >
+              Replay opening
+            </button>
           )}
         </div>
-        <Toast show={!!toast} tone={toast?.tone}>
-          {toast?.text}
-        </Toast>
-      </div>
+      </Browser>
+    </div>
+  );
+}
 
-      <div className={styles.previewCol}>
-        <div className={styles.previewBar}>
-          <span className={styles.previewLabel}>
-            Preview {published ? "(live)" : "(draft)"}
-          </span>
-          <div className={styles.devices} role="radiogroup" aria-label="Preview size">
-            <button type="button" role="radio" aria-checked={device === "desktop"} onClick={() => setDevice("desktop")} aria-label="Desktop">
-              <Icon name="desktop" size={16} />
-            </button>
-            <button type="button" role="radio" aria-checked={device === "mobile"} onClick={() => setDevice("mobile")} aria-label="Phone">
-              <Icon name="mobile" size={16} />
-            </button>
+function Logo() {
+  return (
+    <svg className={styles.logo} viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M2 24c5-6 9-9 14-9s9 3 14 9" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M7 18c3-4 6-6 9-6s6 2 9 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" opacity="0.55" />
+      <circle cx="16" cy="7" r="2.6" fill="currentColor" />
+    </svg>
+  );
+}
+
+function Home({ run, go }: { run: number; go: Go }) {
+  const follow = useRef<HTMLSpanElement>(null);
+  const words = STATEMENT.split(" ");
+  return (
+    <>
+      <section className={styles.hero} key={`h${run}`}>
+        <span className={styles.heroPic}>
+          <Pic name="lembah-hero" sizes="(max-width: 720px) 1px, 1100px" className={styles.heroWide} />
+          <Pic name="lembah-valley" sizes="(max-width: 720px) 100vw, 1px" className={styles.heroTall} />
+        </span>
+        <div className={styles.heroText}>
+          <h3 className={styles.heroTitle}>
+            <span>Wake up</span> <span>above the clouds.</span>
+          </h3>
+          <p className={styles.heroSub}>A hillside retreat in Ciwidey, West Java. Two and a half hours from Jakarta.</p>
+          <button type="button" className={styles.cta} onClick={() => go("book")}>
+            Book a stay
+          </button>
+        </div>
+      </section>
+
+      <section className={styles.statement} data-scrub="" style={{ "--n": words.length } as CSSProperties}>
+        <p>
+          {words.map((w, i) => (
+            <span key={i} style={{ "--i": i } as CSSProperties}>
+              {w}{" "}
+            </span>
+          ))}
+        </p>
+      </section>
+
+      <section className={styles.day} data-pin="" data-chapter="0">
+        <div className={styles.dayStick}>
+          <div className={styles.dayPics}>
+            {CHAPTERS.map((c, i) => (
+              <Pic key={c.photo} name={c.photo} sizes="(max-width: 720px) 100vw, 700px" className={styles.dayPic} style={{ "--k": i } as CSSProperties} />
+            ))}
+          </div>
+          <div className={styles.dayText}>
+            <p className={styles.dayHead}>A day at Lembah</p>
+            <ol>
+              {CHAPTERS.map((c, i) => (
+                <li key={c.time} style={{ "--k": i } as CSSProperties}>
+                  <span className={styles.dayTime}>{c.time}</span>
+                  <span className={styles.dayTitle}>{c.title}</span>
+                  <span className={styles.dayBody}>{c.text}</span>
+                </li>
+              ))}
+            </ol>
+            <span className={styles.dayBar} aria-hidden="true" />
           </div>
         </div>
-        <Browser url="tirtafreight.example" tab="Tirta Freight, China to Indonesia cargo" label="Live preview of the company website">
-          <div className={styles.stage} data-device={device}>
-            <div className={styles.site} data-look={look}>
-              <header className={styles.nav}>
-                <span className={styles.logo}>
-                  <i aria-hidden="true" /> Tirta Freight
+      </section>
+
+      <section className={styles.rooms}>
+        <div className={styles.roomsHead} data-reveal="">
+          <h4>Three ways to stay</h4>
+          <button type="button" className={styles.textLink} onClick={() => go("stay")}>
+            See all rooms
+          </button>
+        </div>
+        <div
+          className={styles.roomRowWrap}
+          onPointerMove={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            follow.current?.style.setProperty("--x", `${e.clientX - r.left}px`);
+            follow.current?.style.setProperty("--y", `${e.clientY - r.top}px`);
+          }}
+        >
+          <ul className={styles.roomRow}>
+            {ROOMS.map((r, i) => (
+              <li key={r.id} data-reveal="" style={{ "--k": i } as CSSProperties}>
+                <button type="button" className={styles.roomCard} onClick={() => go("room", r.id)}>
+                  <Pic name={r.photo} sizes="(max-width: 720px) 78vw, 320px" className={styles.roomPic} />
+                  <span className={styles.roomName}>{r.name}</span>
+                  <span className={styles.roomMeta}>
+                    {r.size} · from {rupiah(r.price)}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <span ref={follow} className={styles.follow} aria-hidden="true">
+            View
+          </span>
+        </div>
+      </section>
+
+      <section className={styles.grown}>
+        <Pic name="lembah-leaf" sizes="(max-width: 720px) 60vw, 420px" className={styles.grownA} />
+        <div className={styles.grownText} data-reveal="">
+          <h4>Grown on the hill</h4>
+          <p>Tea, coffee, vegetables and the flowers on your pillow. Most of what you eat and see here comes from the estate.</p>
+        </div>
+        <span className={styles.grownB} data-scrub="">
+          <Pic name="lembah-flower" sizes="(max-width: 720px) 45vw, 300px" />
+        </span>
+      </section>
+    </>
+  );
+}
+
+function Stay({ go }: { go: Go }) {
+  return (
+    <section className={styles.stay}>
+      <h3 className={styles.pageTitle} data-reveal="">
+        Stay
+      </h3>
+      <p className={styles.pageLede} data-reveal="">
+        Twelve rooms in three kinds. Every one has a terrace or a window onto the valley.
+      </p>
+      <ul className={styles.stayList}>
+        {ROOMS.map((r) => (
+          <li key={r.id} data-reveal="">
+            <button type="button" className={styles.stayCard} onClick={() => go("room", r.id)}>
+              <Pic name={r.photo} sizes="(max-width: 720px) 100vw, 560px" className={styles.stayPic} />
+              <span className={styles.stayInfo}>
+                <span className={styles.roomName}>{r.name}</span>
+                <span className={styles.roomMeta}>
+                  {r.size} · {r.view}
                 </span>
-                <span className={styles.links} aria-hidden="true">
-                  <span>Services</span>
-                  <span>Track</span>
-                  <span>About</span>
-                </span>
-                <span className={styles.quote}>Get a quote</span>
-              </header>
-              <div className={styles.hero}>
-                <div>
-                  <h3 className={styles.h}>{headline || "Your headline"}</h3>
-                  <p className={styles.p}>{intro}</p>
-                  <div className={styles.ctas}>
-                    <span className={styles.cta}>Request a quote</span>
-                    <span className={styles.cta2}>Track shipment</span>
-                  </div>
-                </div>
-                <span key={scene} className={styles.photo} data-scene={scene} role="img" aria-label="Hero photo" />
-              </div>
-              <ul className={styles.stats}>
-                <li>
-                  <b>2x a week</b>
-                  <span>Sea departures</span>
-                </li>
-                <li>
-                  <b>5 to 7 days</b>
-                  <span>Air, door to door</span>
-                </li>
-                <li>
-                  <b>3 warehouses</b>
-                  <span>Guangzhou, Yiwu, Jakarta</span>
-                </li>
-              </ul>
-              <div className={styles.formBlock}>
-                <p className={styles.formTitle}>Request a quote</p>
-                {sent ? (
-                  <div className={styles.thanks} aria-live="polite">
-                    <span>
-                      <Check size={18} />
-                    </span>
-                    <p>
-                      Thanks, {form.name.split(" ")[0]}. Our team replies on WhatsApp within working hours.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSent(false);
-                        setForm({ name: "", phone: "", route: ROUTES[0], cbm: "" });
-                      }}
-                    >
-                      Send another
-                    </button>
-                  </div>
-                ) : (
-                  <div className={styles.form}>
-                    <label data-error={formErr.name ? true : undefined}>
-                      <span>Name</span>
-                      <input value={form.name} placeholder="Budi Santoso" onChange={(e) => setForm({ ...form, name: e.target.value })} />
-                      {formErr.name && <small>{formErr.name}</small>}
-                    </label>
-                    <label data-error={formErr.phone ? true : undefined}>
-                      <span>WhatsApp</span>
-                      <input value={form.phone} inputMode="tel" placeholder="0812 3456 7890" onChange={(e) => setForm({ ...form, phone: e.target.value })} />
-                      {formErr.phone && <small>{formErr.phone}</small>}
-                    </label>
-                    <label>
-                      <span>Route</span>
-                      <select value={form.route} onChange={(e) => setForm({ ...form, route: e.target.value })}>
-                        {ROUTES.map((r) => (
-                          <option key={r}>{r}</option>
-                        ))}
-                      </select>
-                    </label>
-                    <label>
-                      <span>Volume (CBM)</span>
-                      <input value={form.cbm} inputMode="decimal" placeholder="2.5" onChange={(e) => setForm({ ...form, cbm: e.target.value })} />
-                    </label>
-                    <div className={styles.formFoot}>
-                      <button type="button" className={styles.fill} onClick={() => setForm({ name: "Budi Santoso", phone: "0812 3456 7890", route: ROUTES[0], cbm: "2.5" })}>
-                        Fill demo details
-                      </button>
-                      <button type="button" className={styles.send} onClick={submit} disabled={sending}>
-                        {sending ? (
-                          <>
-                            <Spinner size={14} /> Sending
-                          </>
-                        ) : (
-                          "Send request"
-                        )}
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </Browser>
+                <span className={styles.stayPrice}>From {rupiah(r.price)} a night</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function RoomPage({ room, go }: { room: Room; go: Go }) {
+  return (
+    <section className={styles.roomPage}>
+      <div className={styles.roomHero} data-scrub="">
+        <Pic name={room.photo} sizes="(max-width: 720px) 100vw, 1100px" alt={room.name} />
       </div>
+      <div className={styles.roomBody}>
+        <button type="button" className={styles.textLink} onClick={() => go("stay")}>
+          All rooms
+        </button>
+        <h3 className={styles.pageTitle}>{room.name}</h3>
+        <p className={styles.pageLede}>{room.text}</p>
+        <dl className={styles.facts}>
+          <div>
+            <dt>Size</dt>
+            <dd>{room.size}</dd>
+          </div>
+          <div>
+            <dt>Bed</dt>
+            <dd>{room.bed}</dd>
+          </div>
+          <div>
+            <dt>View</dt>
+            <dd>{room.view}</dd>
+          </div>
+        </dl>
+        <div className={styles.roomBuy}>
+          <span>
+            From <b>{rupiah(room.price)}</b> a night, breakfast included
+          </span>
+          <button type="button" className={styles.cta} onClick={() => go("book", room.id)}>
+            Book this room
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Book({ initial, go }: { initial: string; go: Go }) {
+  const [room, setRoom] = useState(initial);
+  const [date, setDate] = useState(0);
+  const [guests, setGuests] = useState(2);
+  const [state, setState] = useState<"form" | "sending" | "sent">("form");
+  const later = useLater();
+  const pick = ROOMS.find((r) => r.id === room) ?? ROOMS[0];
+
+  if (state === "sent") {
+    return (
+      <section className={styles.book}>
+        <div className={styles.sent}>
+          <Logo />
+          <h3 className={styles.pageTitle}>We have your request.</h3>
+          <p className={styles.pageLede}>
+            {pick.name}, {DATES[date]}, {guests} {guests === 1 ? "guest" : "guests"}. We confirm on WhatsApp within the hour.
+          </p>
+          <button type="button" className={styles.cta} onClick={() => go("home")}>
+            Back to the home page
+          </button>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className={styles.book}>
+      <h3 className={styles.pageTitle}>Book a stay</h3>
+      <form
+        className={styles.form}
+        onSubmit={(e) => {
+          e.preventDefault();
+          setState("sending");
+          later(() => setState("sent"), 1100);
+        }}
+      >
+        <Field label="Room">
+          <div className={styles.chips}>
+            {ROOMS.map((r) => (
+              <button key={r.id} type="button" aria-pressed={room === r.id} onClick={() => setRoom(r.id)}>
+                {r.name}
+              </button>
+            ))}
+          </div>
+        </Field>
+        <Field label="Dates">
+          <div className={styles.chips}>
+            {DATES.map((d, i) => (
+              <button key={d} type="button" aria-pressed={date === i} onClick={() => setDate(i)}>
+                {d}
+              </button>
+            ))}
+          </div>
+        </Field>
+        <Field label="Guests">
+          <div className={styles.stepper}>
+            <button type="button" aria-label="Fewer guests" disabled={guests <= 1} onClick={() => setGuests((g) => g - 1)}>
+              −
+            </button>
+            <output aria-live="polite">{guests}</output>
+            <button type="button" aria-label="More guests" disabled={guests >= 4} onClick={() => setGuests((g) => g + 1)}>
+              +
+            </button>
+          </div>
+        </Field>
+        <div className={styles.total}>
+          <span>2 nights, {pick.name.toLowerCase()}</span>
+          <b>{rupiah(pick.price * 2)}</b>
+        </div>
+        <button type="submit" className={styles.cta} disabled={state === "sending"}>
+          {state === "sending" ? (
+            <>
+              <Spinner /> Sending
+            </>
+          ) : (
+            "Request to book"
+          )}
+        </button>
+      </form>
+    </section>
+  );
+}
+
+function Field({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className={styles.field}>
+      <p className={styles.fieldLabel}>{label}</p>
+      {children}
     </div>
+  );
+}
+
+function Footer({ go }: { go: Go }) {
+  return (
+    <footer className={styles.footer}>
+      <p className={styles.footBig}>Come up for the weekend.</p>
+      <button type="button" className={styles.ctaLight} onClick={() => go("book")}>
+        Book a stay
+      </button>
+      <p className={styles.footSmall}>Teras Lembah · Ciwidey, West Java · A made-up brand for this demo</p>
+    </footer>
   );
 }

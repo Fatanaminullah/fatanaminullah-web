@@ -1,5 +1,9 @@
 import type { BuildUi, Capability } from "./types";
 
+/** Name and address of the "whatever you need" service, kept in one place:
+ *  change it here and every card, breadcrumb, link and share image follows. */
+export const CUSTOM_SERVICE = { name: "Anything else?", slug: "anything" } as const;
+
 // English copy for the "What I build" pages. Audience: business owners who
 // may hire Fatan's studio, not recruiters. No prices; timelines only.
 // Client business numbers (orders, points, accounts, shipments, stock match,
@@ -390,55 +394,41 @@ export const capabilities: Capability[] = [
     slug: "company-profile",
     demo: "company-profile",
     card: {
-      title: "Company profile website",
-      line: "A site that explains what you do, which your team can update.",
+      title: "Brand and company website",
+      line: "A site people remember, that makes your brand look as good as it is.",
     },
     seo: {
-      title: "Company profile website development in Jakarta | Fatan Aminullah",
+      title: "Brand and company profile website design in Jakarta | Fatan Aminullah",
       description:
-        "A company profile website for businesses in Indonesia: a clear design, fast on phones, found on Google, with a simple admin so your team updates text and images. From 3 weeks.",
+        "A company profile website built around your brand: art direction, real photography, motion and the small details people remember, and still fast on an ordinary phone. From 4 weeks.",
     },
-    name: "Company profile",
-    problem: "People look you up before they call, and what they find is out of date.",
-    promise: "A company website that explains what you do and brings in enquiries.",
+    name: "Brand website",
+    problem: "People look you up before they call, and your website does not show how good you are.",
+    promise: "A website people remember, so they trust you before the first call.",
     intro:
-      "An old site, or only a social media page, makes it hard to trust you. A fast, clear site tells visitors what you offer, why to trust you and how to reach you, in English, Indonesian or both. Your team edits text, photos and news from a simple admin, so the site stays current after launch. When you need more, such as shipment tracking, a cost calculator or a customer portal, it grows from the same base.",
-    demo_caption: "Edit the home page in the admin, upload a photo and publish. Then send a quote request from the site and find it in the admin's inbox.",
+      "Your website is often the first place someone meets your brand. A good one feels like walking into your place: the photos, the type, how the pages move and answer a tap. I design and build sites like that, and they stay quick on an ordinary phone. Before going independent I was a frontend developer at Antikode, working on sites for brands such as Cinema XXI, Tokio Marine, Peruri and Karafuru.",
+    demo_caption:
+      "A made-up hillside retreat, built as a finished site. Watch the opening, scroll through a day there, open a room and send a booking request.",
     get: [
       {
-        title: "Website",
+        title: "Brand and experience",
         items: [
-          "Home, about, services, projects and contact pages",
-          "Designed for your brand and fast on phones",
-          "Enquiry form and WhatsApp button that reach the right person",
+          "Art direction: layout, type, colour and photography that fit your brand",
+          "An opening and scroll-driven sections that tell your story in order",
+          "Page transitions and hover and touch details that feel finished",
+          "A calmer version for visitors who turn motion off on their phone",
+        ],
+      },
+      {
+        title: "Still a working website",
+        items: [
+          "Fast on mid-range phones and found on Google",
+          "Enquiry, booking or WhatsApp buttons that reach the right person",
           "English, Indonesian or both",
-          "Search engine basics: titles, descriptions, sitemap and share images",
-        ],
-      },
-      {
-        title: "Admin",
-        items: [
-          "Edit text, photos, services and news without a developer",
-          "Preview changes before they go live",
-          "Enquiries collected in one inbox",
-        ],
-      },
-      {
-        title: "Extras when you need them",
-        items: [
-          "Tools for your customers, such as a cost calculator or shipment tracking",
-          "A customer portal and staff dashboards",
-          "Scroll animation and 3D for a brand launch",
+          "Your team updates text and photos themselves after launch",
         ],
       },
     ],
-    fit: {
-      text:
-        "Pages are built ahead of time and served from a global network, so they open fast on any phone and rank well. When your team saves a change in the admin, only that page is rebuilt and the update is live within seconds.",
-      people: ["Visitors and prospects", "Your team editing content"],
-      core: ["Website", "Content admin", "Content database"],
-      connected: ["Email for enquiries", "WhatsApp", "Google Search and Analytics"],
-    },
     proof: [
       {
         project: "streamline",
@@ -456,102 +446,70 @@ export const capabilities: Capability[] = [
       },
     ],
     timeline: {
-      from: "From 3 weeks",
+      from: "From 4 weeks",
       steps: [
         {
           when: "Week 1",
-          what: "Content and design",
-          detail: "We collect your text and photos, agree on the pages, and design the home page first.",
+          what: "Brand and direction",
+          detail: "We look at your brand, your photos and the sites you like, and agree on the look and the story the home page tells.",
         },
         {
           when: "Week 2",
-          what: "Build",
-          detail: "Every page, the admin and the enquiry form, on a staging link you can share with your team.",
+          what: "Design",
+          detail: "The home page designed in full, motion included, so you see how it feels before the rest is built.",
         },
         {
-          when: "Week 3",
-          what: "Review and launch",
-          detail: "Your changes, a check on phones and on Google, then the site goes live on your domain.",
-        },
-        {
-          when: "After launch",
-          what: "Support",
-          detail: "Small changes and new pages when you need them.",
+          when: "Weeks 3 to 4",
+          what: "Build and launch",
+          detail: "Every page on a staging link, tested on real phones, then live on your domain.",
         },
       ],
     },
     faq: [
       {
-        q: "I do not have the text and photos ready. Is that a problem?",
-        a: "No. We start from what you have, I suggest a structure and placeholder text, and you replace it in the admin when it is ready.",
+        q: "We do not have good photos. Is that a problem?",
+        a: "No. I can work with what you have, plan a short photo shoot with you, or start with licensed stock photos and replace them later.",
       },
       {
-        q: "Will it show up on Google?",
-        a: "Every page gets its own title, description and share image, and the sitemap is submitted to Google Search Console. Ranking also depends on your content, so I explain what helps.",
+        q: "Will all the motion make the site slow?",
+        a: "No. Motion is planned from the start and tested on mid-range phones, and visitors who turn motion off get a calmer version.",
       },
       {
-        q: "Can it grow into a customer portal later?",
-        a: "Yes. Streamline Cargo's public site, its shipment tracking and the dashboards for five kinds of user all run on one platform.",
+        q: "Can my team change the content later?",
+        a: "Yes. Text, photos and news are edited from a simple admin, without a developer.",
       },
     ],
-    subject: "Company profile website",
+    subject: "Brand website",
   },
   {
-    slug: "team-workflow",
-    demo: "workflow",
+    slug: CUSTOM_SERVICE.slug,
+    demo: "custom",
     card: {
-      title: "Fix how your team works",
-      line: "One place to submit, approve and track work, instead of chats, spreadsheets and paper.",
+      title: CUSTOM_SERVICE.name,
+      line: "Something slow or annoying in your business? Tell me, and I build the simplest fix.",
     },
     seo: {
-      title: "Custom approval and workflow systems for teams in Jakarta | Fatan Aminullah",
+      title: "Custom software, apps and tools for your business in Jakarta | Fatan Aminullah",
       description:
-        "Move requests and approvals off Excel, WhatsApp and paper into one system built around how your team works: submit, approve and track, with the full history kept. From about 6 weeks.",
+        "Tell me what is slow or annoying in your business today: approvals, bookings, stock counts, reports or anything else. I suggest the simplest fix and build it to fit how you work.",
     },
-    name: "Team workflow",
-    problem: "Work runs on Excel, WhatsApp and paper, and requests get lost.",
-    promise: "One place to submit, approve and track work, with every step on record.",
+    name: CUSTOM_SERVICE.name,
+    problem: "Tell me what you need. I'll build it.",
+    promise: "Approvals, bookings, stock, reports, or something only your business does.",
     intro:
-      "A request starts in a chat, gets copied into a spreadsheet and signed on paper, and a week later nobody knows who approved what. I start by looking at how your team works today, agree with you on the simplest flow, build it to fit, and roll it out with your team. Fully custom, so the system follows your steps and not the other way round.",
-    demo_caption:
-      "Submit a purchase request as a staff member, then switch to the manager to send it back or approve it, and to finance to pay it. Every change lands in the history.",
+      "Tell me what is slow or annoying today, in plain words. I look at how your team does it now, suggest the simplest fix, and build it. Sometimes that is a small tool, sometimes a whole system. If a ready-made app already does the job, I tell you that instead.",
+    demo_caption: "Four small examples. Pick one and finish it in a few taps.",
     get: [
       {
-        title: "For your team",
+        title: "How it works",
         items: [
-          "Forms for the requests you handle today, with photos and files attached",
-          "Works on the phones and laptops they already use",
-          "A clear status on every request, so nobody has to ask",
-          "A message on WhatsApp or email when it is their turn",
-        ],
-      },
-      {
-        title: "For managers",
-        items: [
-          "One list of everything waiting for them",
-          "Approve, or send back with a note, in one tap",
-          "Rules by amount, department or type of request",
-          "The full history of each request: who did what, and when",
-          "Reports and exports instead of chasing people",
-        ],
-      },
-      {
-        title: "Fitted to your company",
-        items: [
-          "Your steps, roles and forms, not a template",
-          "Spreadsheets you use today imported before rollout",
-          "Access per role, so each person sees what they need",
-          "Connected to your accounting or HR tools when it helps",
+          "You tell me the problem, not the solution",
+          "I suggest the simplest fix and a price",
+          "You try it on your phone every week while I build",
+          "You own the code and the data",
         ],
       },
     ],
-    fit: {
-      text:
-        "Every request moves through the steps you agreed on, and each step has one owner. Each change is saved with the person and the time, so the history cannot get lost in a chat or be edited later. Staff, managers and finance all look at the same record instead of their own copies.",
-      people: ["Staff who submit", "Managers who approve", "Finance and admin"],
-      core: ["Forms", "Approval rules", "History of every change", "Database"],
-      connected: ["WhatsApp or email", "Your spreadsheets, imported", "Accounting or HR tools"],
-    },
     proof: [
       {
         project: "sunpride",
@@ -562,57 +520,44 @@ export const capabilities: Capability[] = [
       {
         project: "streamline",
         story:
-          "A cargo company moved off a legacy system onto one platform: customers, admins, warehouse staff and drivers each have their own dashboard, with barcode scanning at the warehouse and on delivery. I led it end to end.",
+          "A cargo company moved off a legacy system onto one platform: customers, admins, warehouse staff and drivers each have their own dashboard. I led it end to end.",
         facts: [],
       },
     ],
     timeline: {
-      from: "From about 6 weeks",
+      from: "Small tools in 1 to 2 weeks",
       steps: [
         {
-          when: "Week 1",
-          what: "See how you work today",
-          detail: "I talk to the people who do the work, collect the sheets, forms and chats you use, and find where requests get stuck.",
+          when: "First call",
+          what: "Tell me what is wrong",
+          detail: "Half an hour, in your words. I ask how it is done today.",
         },
         {
-          when: "Week 2",
-          what: "Agree on the simplest flow",
-          detail: "We agree on the steps, the roles and the rules, and you see the screens before any code.",
+          when: "A few days later",
+          what: "A plan and a price",
+          detail: "The simplest fix, what it costs and when you can use it.",
         },
         {
-          when: "Weeks 3 to 5",
-          what: "Build it to fit",
-          detail: "Built around that flow, with a staging link your team tries every week.",
-        },
-        {
-          when: "Week 6",
-          what: "Roll out",
-          detail: "Your data imported, the team shown how it works, and the old sheets retired.",
+          when: "Then",
+          what: "Built and in use",
+          detail: "A link your team tries every week, then live.",
         },
       ],
     },
     faq: [
       {
-        q: "My team is used to Excel and WhatsApp. Will they use it?",
-        a: "That is why the first week is spent with the people who do the work. The system keeps the steps they know and removes the chasing, and it runs on the phones they already have.",
+        q: "I am not technical. Can I still explain what I need?",
+        a: "Yes. Describe what annoys you or takes too long. Working out how to fix it is my job.",
       },
       {
-        q: "Can it follow our own approval rules?",
-        a: "Yes. Who approves, in what order, and what changes with the amount or the department are set to match your company, and you can change them later.",
+        q: "What if my idea is very small?",
+        a: "Small is fine. Many useful tools take a week or two.",
       },
       {
-        q: "What happens to the data in our spreadsheets?",
-        a: "It is imported before rollout, so the history you already have sits in the same place as the new requests.",
-      },
-      {
-        q: "Why not an off-the-shelf tool?",
-        a: "If one fits how you work, use it, and I will tell you so. A custom system makes sense when the tools you tried make your team work around them.",
-      },
-      {
-        q: "Who owns the system and the data?",
-        a: "You do. The code and the database are yours, hosted on your own accounts.",
+        q: "Who owns it?",
+        a: "You do. The code and the data are yours, on your own accounts.",
       },
     ],
-    subject: "Team workflow",
+    subject: CUSTOM_SERVICE.name,
   },
 ];

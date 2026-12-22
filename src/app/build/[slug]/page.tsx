@@ -143,6 +143,7 @@ export default async function BuildPage({ params }: PageProps<"/build/[slug]">) 
           </div>
         </section>
 
+        {c.fit && (
         <section className={`wrap ${styles.block}`} aria-labelledby="fit-title">
           <h2 id="fit-title" className={styles.h2} aria-label={ui.fit_title} data-split>
             <Words text={ui.fit_title} />
@@ -158,6 +159,7 @@ export default async function BuildPage({ params }: PageProps<"/build/[slug]">) 
             </figure>
           </div>
         </section>
+        )}
 
         {proof.length > 0 && (
           <section className={styles.proofBand} aria-labelledby="proof-title">

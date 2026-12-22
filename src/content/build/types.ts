@@ -6,7 +6,7 @@ export const locales = ["en"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
-export type DemoKind = "loyalty" | "ecommerce" | "ecommerce-loyalty" | "company-profile" | "workflow";
+export type DemoKind = "loyalty" | "ecommerce" | "ecommerce-loyalty" | "company-profile" | "custom";
 
 export type Proof = {
   /** Slug of a project in content/site.ts; its name, kind and link come from there. */
@@ -37,7 +37,8 @@ export type Capability = {
   intro: string;
   demo_caption: string;
   get: { title: string; items: string[] }[];
-  fit: {
+  /** How the parts connect. Left out on pages that should stay short. */
+  fit?: {
     text: string;
     people: string[];
     core: string[];

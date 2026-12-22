@@ -3,7 +3,23 @@
 import { useState } from "react";
 import { FakeQr, Phone, pts, rupiah } from "./frames";
 import { Check, Icon, Screen, Sheet, Spinner, Toast, mmss, useCountUp, useCountdown, useLater, useToast } from "./kit";
+import { Photo } from "./photo";
 import styles from "./loyalty.module.css";
+
+const ART_PHOTO: Record<string, string> = {
+  cup: "rindang-upsize",
+  pastry: "rindang-croissant",
+  iced: "rindang-iced",
+  beans: "rindang-beans",
+};
+
+function RewardArt({ art }: { art: string }) {
+  return (
+    <span className={styles.art} aria-hidden="true">
+      <Photo name={ART_PHOTO[art]} sizes="(max-width: 720px) 45vw, 200px" />
+    </span>
+  );
+}
 
 // Rindang Coffee is made up, and so are its members, outlets and receipts.
 // Rule for the demo: 1 point for every Rp1.000 on the receipt.
@@ -307,7 +323,7 @@ export default function LoyaltyDemo() {
             <Sheet open={!!detail} onClose={redeeming ? undefined : () => setDetail(null)} label={detail?.name ?? "Reward"}>
               {detail && (
                 <div className={styles.detail}>
-                  <span className={styles.art} data-art={detail.art} aria-hidden="true" />
+                  <RewardArt art={detail.art} />
                   <p className={styles.sheetTitle}>{detail.name}</p>
                   <p className={styles.muted}>{detail.note}</p>
                   <ul className={styles.terms}>
@@ -419,9 +435,7 @@ export default function LoyaltyDemo() {
             {stage === "welcome" && (
               <div className={styles.welcome}>
                 <div className={styles.welcomeArt} aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
+                  <Photo name="rindang-welcome" sizes="(max-width: 720px) 100vw, 360px" position="50% 40%" />
                 </div>
                 <p className={styles.logo}>Rindang Coffee</p>
                 <p className={styles.welcomeTitle}>Every cup counts.</p>
@@ -589,7 +603,7 @@ export default function LoyaltyDemo() {
                       {REWARDS.slice(0, 3).map((r) => (
                         <li key={r.id}>
                           <button type="button" onClick={() => setDetail(r)}>
-                            <span className={styles.art} data-art={r.art} aria-hidden="true" />
+                            <RewardArt art={r.art} />
                             <span className={styles.stripName}>{r.name}</span>
                             <span className={styles.stripCost}>{pts(r.cost)} pts</span>
                           </button>
@@ -642,7 +656,7 @@ export default function LoyaltyDemo() {
                     {REWARDS.map((r) => (
                       <li key={r.id}>
                         <button type="button" className={styles.tile} onClick={() => setDetail(r)} data-locked={balance < r.cost || undefined}>
-                          <span className={styles.art} data-art={r.art} aria-hidden="true" />
+                          <RewardArt art={r.art} />
                           <span className={styles.tileName}>{r.name}</span>
                           <span className={styles.tileCost}>{pts(r.cost)} pts</span>
                           {balance < r.cost && <span className={styles.lock}>{pts(r.cost - balance)} to go</span>}
@@ -679,7 +693,7 @@ export default function LoyaltyDemo() {
                             }}
                             data-used={v.used ? true : undefined}
                           >
-                            <span className={styles.art} data-art={v.reward.art} aria-hidden="true" />
+                            <RewardArt art={v.reward.art} />
                             <span className={styles.vText}>
                               <strong>{v.reward.name}</strong>
                               <span>{v.used ?? "Valid until 20 Jan 2027"}</span>
@@ -848,7 +862,7 @@ export default function LoyaltyDemo() {
         )}
       </Phone>
 
-      <aside className={styles.side} aria-label="What the back office sees">
+      <aside className={styles.side} aria-label="What the back office sees" data-demo-side>
         <p className={styles.sideTitle}>Try the main path</p>
         <ol className={styles.steps}>
           <Step done={done.join} n={1} text="Join with a phone number, the SMS code and a PIN" />
