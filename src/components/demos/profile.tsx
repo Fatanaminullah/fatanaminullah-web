@@ -11,7 +11,9 @@ import styles from "./profile.module.css";
    frame: an opening, scroll-driven chapters, page transitions and a booking
    request. Photos: docs/ASSETS.md. */
 
-const brand = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap" });
+// Not preloaded: the showcase sits below the fold, so its font must not
+// compete with the page's own fonts for the first paint.
+const brand = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", preload: false });
 
 type Page = "home" | "stay" | "room" | "book";
 type Go = (p: Page, room?: string) => void;
