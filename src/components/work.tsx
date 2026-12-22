@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { projects, type Project } from "@/content/site";
+import { publishedProjects as projects, type Project } from "@/content/site";
 import { ArrowUpRight } from "./icons";
 import { Chars, Words } from "./split";
 import styles from "./work.module.css";
@@ -47,10 +47,12 @@ export default function Work() {
                 <p className={styles.built}>{p.built}</p>
 
                 <dl className={styles.facts}>
-                  <div>
-                    <dt>Stack</dt>
-                    <dd>{p.stack.join(", ")}</dd>
-                  </div>
+                  {p.stack && (
+                    <div>
+                      <dt>Stack</dt>
+                      <dd>{p.stack.join(", ")}</dd>
+                    </div>
+                  )}
                   {(p.status || p.link) && (
                     <div>
                       <dt>Status</dt>
@@ -117,6 +119,18 @@ function Media({ p }: { p: Project }) {
           sizes="(max-width: 900px) 92vw, 50vw"
           className={styles.shot}
         />
+      </figure>
+    );
+  }
+  if (p.media.kind === "placeholder") {
+    const label = p.media.label;
+    return (
+      <figure className={styles.phones}>
+        {[0, 1, 2].map((i) => (
+          <div key={i} className={`${styles.phone} ${styles.placeholder}`}>
+            {i === 1 && <span>{label}</span>}
+          </div>
+        ))}
       </figure>
     );
   }

@@ -3,18 +3,23 @@ import { ArrowDown, ArrowUpRight } from "./icons";
 import styles from "./contact.module.css";
 import { Words } from "./split";
 
-export default function Contact() {
+type ContactProps = { title?: string; lede?: string; subject?: string };
+
+export default function Contact({
+  title = "Have a product to build?",
+  lede = "Tell me what it should do and when it needs to ship.",
+  subject,
+}: ContactProps) {
+  const mail = `mailto:${person.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
   return (
     <footer id="contact" className={styles.contact} aria-labelledby="contact-title">
       <div className="wrap">
-        <h2 id="contact-title" className={styles.title} aria-label="Have a product to build?" data-split>
-          <Words text="Have a product to build?" />
+        <h2 id="contact-title" className={styles.title} aria-label={title} data-split>
+          <Words text={title} />
         </h2>
-        <p className={styles.lede}>
-          Tell me what it should do and when it needs to ship.
-        </p>
+        <p className={styles.lede}>{lede}</p>
 
-        <a className={styles.email} href={`mailto:${person.email}`} data-email data-magnetic>
+        <a className={styles.email} href={mail} data-email data-magnetic>
           <span className={styles.emailText}>{person.email}</span>
           <ArrowUpRight className={styles.emailIcon} />
         </a>

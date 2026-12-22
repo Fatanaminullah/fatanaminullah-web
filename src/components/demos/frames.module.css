@@ -1,0 +1,262 @@
+/* Phone: titanium-dark body, side buttons, camera island, home indicator. */
+.phone {
+  position: relative;
+  width: 352px;
+  max-width: 100%;
+  aspect-ratio: 9 / 19.2;
+  padding: 11px;
+  border-radius: 54px;
+  background: linear-gradient(145deg, #3a3633, #171514 40%, #2a2624);
+  box-shadow:
+    0 0 0 1.5px #4a4541 inset,
+    0 0 0 4px #0d0c0b inset,
+    0 50px 90px -40px rgb(42 22 14 / 0.6),
+    0 20px 40px -24px rgb(42 22 14 / 0.4);
+  flex: none;
+}
+
+.button {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: #2b2724;
+}
+
+.button[data-side="left"] {
+  left: -3px;
+  top: 22%;
+  height: 9%;
+  box-shadow: 0 -52px 0 -1px #2b2724;
+}
+
+.button[data-side="right"] {
+  right: -3px;
+  top: 27%;
+  height: 13%;
+}
+
+.screen {
+  position: relative;
+  height: 100%;
+  overflow: clip;
+  border-radius: 44px;
+  background: #fff;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.4;
+  color: #1a1a1a;
+  isolation: isolate;
+}
+
+.status {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 30;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 50px;
+  padding: 4px 30px 0 36px;
+  font-size: 15px;
+  font-weight: 600;
+  pointer-events: none;
+  color: #111;
+  transition: color 0.3s;
+}
+
+.status[data-tone="light"] {
+  color: #fff;
+}
+
+.time {
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  z-index: 31;
+  width: 33%;
+  height: 31px;
+  border-radius: 20px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.home {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  z-index: 30;
+  width: 36%;
+  height: 5px;
+  border-radius: 3px;
+  background: #111;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: background-color 0.3s;
+}
+
+.home[data-tone="light"] {
+  background: rgb(255 255 255 / 0.85);
+}
+
+/* Browser window. */
+.browser {
+  overflow: clip;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(42 22 14 / 0.08),
+    0 50px 90px -48px rgb(42 22 14 / 0.55);
+  color: #1a1a1a;
+}
+
+.chrome {
+  background: #ebe8e3;
+  color: #5d5853;
+}
+
+.tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  height: 38px;
+  padding: 0 14px;
+}
+
+.dots {
+  display: flex;
+  gap: 7px;
+  align-self: center;
+}
+
+.dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #d2cdc5;
+}
+
+.dots i:nth-child(1) {
+  background: #e0605a;
+}
+
+.dots i:nth-child(2) {
+  background: #e3b341;
+}
+
+.dots i:nth-child(3) {
+  background: #5ab45a;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 220px;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 9px 9px 0 0;
+  background: #f8f7f5;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.favicon {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-radius: 3px;
+  background: #b9b2a8;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 12px;
+  background: #f8f7f5;
+  border-bottom: 1px solid #e6e2dc;
+}
+
+.nav {
+  display: flex;
+  gap: 10px;
+}
+
+.address {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 99px;
+  background: #ebe8e3;
+  font-size: 13px;
+  color: #3b3733;
+}
+
+.address svg {
+  color: #7d7770;
+}
+
+.viewport {
+  position: relative;
+  overflow: clip;
+}
+
+/* Tablet in landscape, for the point of sale. */
+.tablet {
+  padding: 14px;
+  border-radius: 30px;
+  background: linear-gradient(145deg, #34302d, #1a1817);
+  box-shadow:
+    0 0 0 1.5px #48423e inset,
+    0 50px 90px -48px rgb(42 22 14 / 0.6);
+}
+
+.tabletScreen {
+  position: relative;
+  overflow: clip;
+  border-radius: 18px;
+  background: #f4f5f7;
+  color: #161b2e;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+@media (max-width: 560px) {
+  .dots,
+  .nav {
+    display: none;
+  }
+
+  .tablet {
+    padding: 8px;
+    border-radius: 20px;
+  }
+
+  .tabletScreen {
+    border-radius: 13px;
+  }
+}
