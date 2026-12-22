@@ -368,3 +368,15 @@
     border-radius: 14px;
   }
 }
+
+/* Stand-in for a draft project's phone screens. */
+.placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 540 / 1169;
+  padding: 12px;
+  background: color-mix(in srgb, currentColor 10%, #111);
+  color: inherit;
+  font-size: 0.875rem;
+  text-align: center;
+}

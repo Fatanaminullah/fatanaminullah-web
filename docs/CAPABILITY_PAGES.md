@@ -1,6 +1,34 @@
-# Capability pages ("What I build") — parked for later
+# Capability pages ("What I build")
 
-Status: planned 18 Dec 2026, not started. Fatan asked to save it for future development.
+Status: built 20 to 22 Dec 2026 on `feat/capability-pages`, PR to main for a preview. Not merged.
+
+## Built (20 Dec 2026)
+- Home: "What I build" section between Work and Experience (`components/services.tsx`), on the sand band.
+- Pages: `/build/loyalty`, `/build/ecommerce`, `/build/ecommerce-loyalty`, `/build/company-profile`,
+  `/build/anything` ("Anything else?", the whatever-you-need service, always last; replaced /build/team-workflow on 22 Dec)
+  (`app/build/[slug]`), each with its own title, description, canonical, share image, Service and FAQ
+  structured data, and an entry in sitemap.xml.
+- Demos in `components/demos/` with made-up brands (Rindang Coffee, Kala Goods, Mantra Hobby, Teras Lembah,
+  and for Anything else?: Rangka Furniture, Studio Gerak, Kala Goods, Rindang Coffee). Real stock photos in
+  `public/demos/`, sources and licences in `docs/ASSETS.md`.
+- `components/demos/stage.tsx` wraps every demo: on phones it fits the demo to the visible height, opens
+  the step guide as a sheet and offers full screen.
+- The whatever-you-need service is "Anything else?" (Fatan, 22 Dec), h1 "Tell me what you need. I'll build it."
+  It stays last in `capabilities`. Name and slug live in one place: `CUSTOM_SERVICE` in `content/build/en.ts`.
+- Each page opens with the visitor's problem (`problem`, the h1), then the answer (`promise`).
+- Copy lives in `content/build/en.ts`. To add Indonesian: write `content/build/id.ts` with the same exports,
+  add "id" to `locales` and to `dictionaries` in `content/build/index.ts`, then add an `/id` route.
+  `buildPath()` already returns `/id/build/<slug>` for other locales; add `alternates.languages` then.
+- Proof numbers: client business numbers were removed on Fatan's call (22 Dec). Only HICE's public
+  product and channel counts and Streamline's build time remain. Sushiro: member-visible features only.
+- Izzy: entry in `content/site.ts` with `draft: true` and placeholder phones. Hidden from the work reel and
+  the loyalty page until screenshots arrive. Preview with `NEXT_PUBLIC_SHOW_DRAFTS=1 npm run dev`.
+
+## Answers from Fatan (20 Dec 2026)
+- No prices: timelines and a "let's talk" email only.
+- English only for now, structured for Indonesian later.
+- Timelines: from 6 weeks (loyalty, e-commerce, e-commerce + loyalty), from 3 weeks (company profile).
+- Izzy screenshots: Fatan provides later.
 
 ## Goal
 A section between Work and Experience with four cards. Each opens its own page that Fatan can send
@@ -25,7 +53,7 @@ Not Greenland (Fatan: leave it out of the loyalty page).
 6. Typical timeline and steps
 7. Contact call to action
 
-## Open questions for Fatan (unanswered)
+## Open questions (answered 20 Dec 2026, see above)
 - Prices: "starting from" or only timelines and "let's talk"?
 - Language: English, Indonesian, or both with a toggle?
 - Timelines per page. Default if not given: from 6 weeks (loyalty, e-commerce, e-commerce + loyalty),

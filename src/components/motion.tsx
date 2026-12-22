@@ -167,9 +167,10 @@ export default function Motion() {
               onUpdate: (self) => paint(self.progress - 1),
               onLeaveBack: () => paint(-1),
             });
-            /* Last product into the Experience band's sand. */
+            /* Last product into the sand of the first band after the work
+               (the services section, then Experience). */
             ScrollTrigger.create({
-              trigger: "#experience",
+              trigger: "[data-sand]",
               start: "top 85%",
               end: "top 35%",
               onUpdate: (self) => paint(chapters.length - 1 + self.progress),

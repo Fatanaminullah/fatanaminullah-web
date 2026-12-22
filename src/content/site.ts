@@ -26,16 +26,21 @@ export type Project = {
   status?: string;
   summary: string;
   built: string;
-  stack: string[];
+  /** Left out where the client does not want how it was built on the site. */
+  stack?: string[];
   link?: { href: string; label: string };
   /** What the reel shows: a desktop screenshot in a browser frame, or phone
    *  screens for products that only exist on mobile. Files in public/previews.
    *  Greenland's screens come from the app's own mock mode, never real data. */
   media:
     | { kind: "browser"; src: string }
-    | { kind: "phones"; srcs: [string, string, string] };
+    | { kind: "phones"; srcs: [string, string, string] }
+    | { kind: "placeholder"; label: string };
   /** Chapter colours, sampled from the product's own live site or brand scale. */
   color: { bg: string; ink: string; soft: string };
+  /** Drafts are left out of the site (work reel and service pages) until
+   *  their screens are ready. Set NEXT_PUBLIC_SHOW_DRAFTS=1 to preview them. */
+  draft?: boolean;
 };
 
 export const projects: Project[] = [
@@ -61,11 +66,29 @@ export const projects: Project[] = [
     kind: "Loyalty platform for a restaurant chain",
     status: "In production since Sep 2026",
     summary:
-      "Points, tiers, vouchers, transfers and receipt QR earning for Sushiro's restaurants in Indonesia.",
-    built: "Built the Go API around a locked point ledger, so earning, PIN-gated transfers and redemptions never double-spend, plus the Laravel admin CMS and the Mailjet CRM sync.",
-    stack: ["Go", "Gin", "sqlc", "Redis", "Laravel 12", "Mailjet"],
+      "The member app for Sushiro's restaurants in Indonesia: members scan their QR to earn points when they dine, find an outlet, and swap points for vouchers and Sushiro goods.",
+    built: "Built the system behind the app and the admin the restaurant team uses to run the program.",
     link: { href: "https://sushiropoints.co.id", label: "sushiropoints.co.id" },
     media: { kind: "phones", srcs: ["/previews/sushiro-1.jpg", "/previews/sushiro-2.jpg", "/previews/sushiro-3.jpg"] },
+  },
+  {
+    // DRAFT: waiting for 2 or 3 screenshots from Fatan's own member account
+    // (name and number blurred). Then: put them in public/previews as
+    // izzy-1.jpg..izzy-3.jpg, switch media to phones, sample the colour from
+    // the app, and remove `draft`.
+    slug: "izzy",
+    draft: true,
+    color: { bg: "#1c1c1c", ink: "#ffffff", soft: "#d6d6d6" },
+    name: "Izzy Social Club",
+    context: "Antikode",
+    kind: "Loyalty app for a Jakarta social club",
+    status: "In production",
+    summary:
+      "A mobile-first member app for Izzy Social Club in Jakarta: OTP and PIN sign-in, member tiers, points history, a rewards marketplace with QR claims and seasonal campaigns with raffles.",
+    built: "Original developer of the member app, from the first build in 2024 through the OTP flow and the rewards rework in 2026.",
+    stack: ["Next.js", "TypeScript", "TanStack Query", "Zustand", "Sentry"],
+    link: { href: "https://loyalty.izzysocialclub.com", label: "loyalty.izzysocialclub.com" },
+    media: { kind: "placeholder", label: "Member app screens coming soon" },
   },
   {
     slug: "streamline",
@@ -133,6 +156,15 @@ export const projects: Project[] = [
     media: { kind: "browser", src: "/previews/pocari.jpg" },
   },
 ];
+
+const showDrafts = process.env.NEXT_PUBLIC_SHOW_DRAFTS === "1";
+
+/** Projects visitors can see: drafts stay out unless previewing. */
+export const publishedProjects = projects.filter((p) => showDrafts || !p.draft);
+
+export function findProject(slug: string) {
+  return publishedProjects.find((p) => p.slug === slug);
+}
 
 export type Place = {
   name: string;
